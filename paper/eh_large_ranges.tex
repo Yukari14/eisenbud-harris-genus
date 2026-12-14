@@ -1,0 +1,2999 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\lf}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\lc}[1]{\left\lceil#1\right\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\hypersetup{pdftitle={The Eisenbud--Harris genus conjecture in large degree and large dimension}}
+
+\title{The Eisenbud--Harris genus conjecture\\ in large degree and large dimension}
+\author{Xiang Ding\\[2pt]
+\small Department of Mathematics, National University of Singapore\\
+\small 10 Lower Kent Ridge Road, Singapore 119076\\
+\small \texttt{dingxiang@u.nus.edu}\\
+\small ORCID: 0009-0008-1625-0318}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Castelnuovo showed that curves of maximal genus in $\PP^n$ lie on
+surfaces of minimal degree. In 1982 Eisenbud and Harris conjectured how
+this continues below the maximum: if a nondegenerate integral curve
+$C\subset\PP^n$ of degree $d\ge2n+2\alpha-1$ has genus larger than
+explicit numbers $\pi_\beta(d,n)$ for all $\alpha\le\beta\le n-1$, then
+$C$ lies on a surface of degree at most $n+\alpha-2$. We prove this
+conjecture in characteristic zero in two regimes: for every $\alpha$ once
+the degree is a large multiple of the dimension, namely $d\ge36n-34$ with
+$n\ge5$; and in every degree once the dimension is a large multiple of
+$\alpha$. The second regime covers the arithmetic genus when
+$n-1\ge81\alpha$, or $n-1\ge22\alpha$ and $d\ge2n+11\alpha-2$, and the
+geometric genus when $n-1\ge17\alpha$; at the minimal degree
+$d=2n+2\alpha-1$ it suffices that $n\ge3\alpha$. The main new ingredient
+is a quadratic inverse theorem: a symmetric set of points whose quadratic
+Hilbert function is close to its minimum lies on a curve of small degree,
+provided there are linearly many points. We also show that a later
+single-index form of the conjecture fails for $\alpha=n-2$ in degrees
+$4n-5$ and $4n-4$, for every $n\ge5$.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+A curve whose genus is large for its degree is forced onto a surface of
+small degree. Castelnuovo proved the extreme case: curves of maximal
+genus lie on surfaces of minimal degree. Eisenbud and Harris proposed a
+whole hierarchy, in which each step down in genus allows the surface to
+have degree one larger. This paper proves their conjecture in two large
+ranges. As in Castelnuovo's argument, we pass to a general hyperplane
+section, a set of points with full symmetric monodromy; the new input is
+an inverse theorem that puts such a set of points on a curve of small
+degree as soon as its quadratic Hilbert function is close to the minimum.
+
+Throughout, $k$ is an algebraically closed field of characteristic zero
+and $C\subset\PP^n$ is a nondegenerate integral curve of degree $d$. We
+write $r=n-1$; this is the dimension of the hyperplane containing a
+general hyperplane section of $C$, and most of our arguments take place
+there. We write $p_a(C)$ for the arithmetic genus and $g$ for the genus
+of the normalization.
+
+\subsection{The conjecture}
+Castelnuovo bounded the genus of $C$ by a number $\pi_0(d,n)$, and
+curves whose genus is close to this bound lie on surfaces of small
+degree. Eisenbud and Harris \cite{EH} refined this into a
+hierarchy of bounds. For $0\le\beta<r$ put $E=r+\beta$,
+$m=\lf{(d-1)/E}$ and $\epsilon=d-1-mE$, and define
+\begin{equation}\label{eq:pi}
+ \pi_\beta(d,n)=\binom m2E+m(\epsilon+\beta)
+     +\max\Big(0,\Big\lfloor\frac{\beta-r+1+\epsilon}{2}\Big\rfloor\Big).
+\end{equation}
+For the last index $\beta=r$ there is a separate formula
+\cite[pp.~116--117]{EH}: with $E=2r$ and $m,\epsilon$ as before,
+\begin{equation}\label{eq:pitop}
+ \pi_r(d,n)=\binom m2\,2r+m(\epsilon+r+1)-1+\Big\lfloor\frac{2+\epsilon}{2}\Big\rfloor
+      +2\cdot\ind_{\{\epsilon=2r-1\}} .
+\end{equation}
+For $1\le\alpha\le r$ we put
+\[
+ \Pi_\alpha(d,n)=\max_{\alpha\le\beta\le r}\pi_\beta(d,n).
+\]
+
+\begin{conjecture}[Eisenbud--Harris {\cite[pp.~132--133]{EH}}]\label{conj:EH}
+Let $1\le\alpha\le n-1$ and $d\ge2n+2\alpha-1$. If the genus of $C$ is
+larger than $\pi_\beta(d,n)$ for every $\alpha\le\beta\le n-1$, then $C$
+lies on a surface of degree at most $n+\alpha-2$.
+\end{conjecture}
+
+The genus in the hypothesis may be read either as $g$ or as $p_a(C)$.
+Since $p_a(C)\ge g$, a proof under the hypothesis $p_a(C)>\Pi_\alpha$
+for all integral curves gives the version with $g$. The case $\alpha=0$
+is Castelnuovo's theory of curves of maximal genus; see \cite{EH}.
+Petrakiev
+\cite{Pe} introduced a Gr\"obner basis approach, proved the conjecture
+for small $\alpha$ in ranges of degree bounded linearly in $n$
+\cite[Theorem~2.16]{Pe}, and formulated a version with the single
+inequality $g>\pi_\alpha(d,n)$ \cite[Conjecture~2.9]{Pe}, together with
+a statement about points in symmetric position \cite[Conjecture~2.10]{Pe}.
+Rathmann \cite{Ra} gave an infinitesimal approach to the same circle of
+questions, and Han, Kwak and Lee \cite[Conjectures~1.3--1.4,
+Theorem~D]{HKL} contains a recent discussion of the point-set
+version.
+
+The single-index and the simultaneous formulations are not equivalent.
+In Section~\ref{sec:thresholds} we determine exactly where the two
+numerical hypotheses differ (Proposition~\ref{prop:compare}) and show that
+the single-index statement fails for $\alpha=n-2$ in both of the
+exceptional degrees $d=4n-5$ and $d=4n-4$, for every $n\ge5$
+(Theorem~\ref{thm:K3}). The smallest example is the complete
+intersection of four general quadrics in $\PP^5$. None of these examples
+contradicts Conjecture~\ref{conj:EH}: they attain equality at the last
+index. In this paper we work with Conjecture~\ref{conj:EH} as stated by
+Eisenbud and Harris.
+
+\subsection{Results}
+Our first result covers every index $\alpha$ once the degree is large.
+
+\begin{maintheorem}[Large degree]\label{thmA}
+Let $r=n-1\ge4$, $1\le\alpha\le r$ and $d\ge36r+2$. If
+$p_a(C)>\Pi_\alpha(d,n)$, then $C$ lies on an integral surface of degree
+at most $r+\alpha-1=n+\alpha-2$. In particular the same holds if
+$g>\Pi_\alpha(d,n)$.
+\end{maintheorem}
+
+The bound on $d$ is linear in $n$ and independent of $\alpha$. The
+constant $36$ is not optimal; \S\ref{ss:constants} explains which single
+inequality produces it.
+
+The next two results cover all degrees $d\ge2n+2\alpha-1$, provided the
+dimension is large compared with $\alpha$. The first one only needs the
+single inequality at the index $\alpha$, which is implied by the
+hypothesis of Conjecture~\ref{conj:EH}.
+
+\begin{maintheorem}[Large dimension, arithmetic genus]\label{thmB}
+Let $r=n-1\ge2$, $1\le\alpha\le r$ and $p_a(C)>\pi_\alpha(d,n)$. Assume
+one of
+\[
+ \text{\rm (i)}\quad r\ge81\alpha,\ \ d\ge2r+2\alpha+1;\qquad
+ \text{\rm (ii)}\quad r\ge22\alpha,\ \ d\ge2r+11\alpha .
+\]
+Then $C$ lies on an integral surface of degree at most $r+\alpha-1$,
+and this surface is birationally ruled.
+\end{maintheorem}
+
+Part (i) covers every degree allowed by the conjecture; part (ii) asks
+for a slightly larger degree in exchange for a much smaller ratio
+$r/\alpha$.
+
+\begin{maintheorem}[Large dimension, geometric genus]\label{thmC}
+Let $r=n-1$, $1\le\alpha\le r$, $d\ge2r+2\alpha+1$ and
+$g>\Pi_\alpha(d,n)$. Then $C$ lies on an integral surface of degree at
+most $r+\alpha-1$ in each of the following cases.
+\begin{enumerate}
+\item[\rm(i)] $r\ge17\alpha$.
+\item[\rm(ii)] Writing $d=2n+2\alpha-2+u$ with $u\ge1$: $u=1$ and
+ $n\ge3\alpha$; or $u=2$ and $n\ge3\alpha+3$; or $u\ge3$ and
+ $n\ge3\alpha+u$.
+\end{enumerate}
+In particular the conjecture holds for the geometric genus at the
+minimal degree $d=2n+2\alpha-1$ whenever $n\ge3\alpha$.
+\end{maintheorem}
+
+Theorem~\ref{thmC} is stated for the geometric genus because in low
+degree its proof works on the normalization of $C$, with the residual
+series $|K-H|$ (\S\ref{sec:residual}).
+
+Taken together, Theorems~\ref{thmA}--\ref{thmC} prove
+Conjecture~\ref{conj:EH} for $d\ge36r+2$ whenever $r\ge4$, and for all
+degrees whenever $r$ is at least a fixed multiple of $\alpha$. What
+remains open is the range in which $r$ and $\alpha$ are of comparable
+size and $d<36r+2$.
+
+\subsection{Outline of the proofs}\label{ss:outline}
+The proofs of Theorems~\ref{thmA} and~\ref{thmB}, and part of the proof
+of Theorem~\ref{thmC}, follow the same classical route, which goes back
+to Castelnuovo.
+\begin{enumerate}
+\item \emph{Pass to a general hyperplane section.} Let $\Gamma\subset\PP^r$
+ be a general hyperplane section of $C$. It consists of $d$ points in
+ uniform position; in fact its monodromy group is the full symmetric
+ group. The genus of $C$ is bounded by the sum of the deficits
+ $d-h_\Gamma(i)$ of the Hilbert function of $\Gamma$, so a large genus
+ forces $h_\Gamma$ to grow slowly.
+\item \emph{Find a curve of low degree through $\Gamma$.} Slow growth of
+ $h_\Gamma$ should mean that $\Gamma$ lies on a curve $D\subset\PP^r$ of
+ small degree, ideally at most $r+\alpha-1$. Producing $D$ is the heart
+ of the matter.
+\item \emph{Lift $D$ to a surface.} If $d$ is large compared with $\deg D$,
+ the curves $D$ obtained from varying hyperplanes sweep out an integral
+ surface containing $C$ whose general hyperplane section is $D$.
+\end{enumerate}
+Step 3 is handled once and for all: for $\deg D\le2r-1$ and $d\ge3\deg D+2$
+a characteristic map argument with two determinant line bundles lifts $D$
+without any normality hypothesis (Theorem~\ref{thm:lifting}). For the
+quadratic hull of a linearly normal curve, the classical argument
+suffices. Step 1 is standard. The point-set methods differ in how step 2
+is carried out, and each has its natural range.
+
+\emph{Large degree (Theorem~\ref{thmA}).} The genus hypothesis at the last
+index $\beta=r$ shows that either the quadratic excess
+$\gamma=h_\Gamma(2)-2r-1$ of $\Gamma$ is at most $r-2$, or the quadratic
+Veronese image of $\Gamma$ has small excess in its span. In both cases a
+\emph{quadratic inverse theorem} (Theorem~\ref{thm:inverse}) produces a
+curve of degree at most $3r-2$ through $\Gamma$; this theorem says that
+$d$ symmetric points with $0\le\gamma\le r-2$, $d\ge7(r+\gamma)+2$ and
+$h_\Gamma(2)=2r+1+\gamma$ lie on a curve of degree at most $r+\gamma$.
+The curve need not yet have degree at most $r+\alpha-1$. To bring its
+degree down we take the first drop of Lemma~\ref{lem:firstdrop}, using
+the separate quadratic threshold at the last index. If $j$ times the
+degree of the curve is less than $d$, the curve lies in the base locus of
+the forms of degree $j$ through $\Gamma$, and incidence
+(Theorem~\ref{thm:incidence}) applies; this covers all $j\le12$.
+Otherwise we write the linear relations among the degree $j$ evaluations
+as residues of differentials on the normalization of the curve
+(Proposition~\ref{prop:residue}). Both arguments show that the degree of
+the curve is at most the increment $s_j$. The quadratic inverse theorem needs
+about seven times as many points as the degree of the curve it
+produces, and the Veronese
+branch produces degree up to about $5r$; this is why we need
+$d\ge36r+2$.
+
+\emph{Large dimension (Theorem~\ref{thmB}).} If $r$ is large compared with
+$\alpha$, the genus hypothesis gives $\gamma\le2\alpha-1$, which is small
+compared with $r$. We project $\Gamma$ from many of its own points down
+to a space of dimension about $24\gamma$. There a two-step product
+estimate keeps the quadratic excess bounded by $6\gamma$, the case of
+small excess of the inverse theorem applies, and the coordinates
+removed by the projections can be restored one at a time. The point-set
+step uses the quadratic Hilbert function, and the final degree
+comparison uses the deficits in all degrees. This works in every
+degree, but it needs $r$ to be large.
+
+\emph{Residual series (Theorem~\ref{thmC}).} In low degree, roughly
+$d\le3r$, the hyperplane section carries too little information. Here we
+work instead with the residual series $|K-H|$, or $|K-2H|$, on the
+normalization. In Theorem~\ref{thmC}(ii) and Theorem~\ref{thm:twice},
+Castelnuovo's bound excludes birationality of the respective residual
+maps. For $|K-H|$ the composite map has degree at most three, and trace
+duality excludes degree two. For $|K-2H|$ a product estimate shows that
+the general fibres span lines even when the covering degree is higher.
+In both cases the lines sweep out a surface of the required degree.
+This method needs the geometric genus. Combined with the large
+dimension method in the remaining degrees it gives
+Theorem~\ref{thmC}(i).
+
+\subsection{Where the constants come from}\label{ss:constants}
+The constants are not optimized, but each comes from one explicit
+inequality.
+
+\emph{$36$.} If $R=h_\Gamma(2)-1\ge3r-1$, the genus hypothesis at the last
+index forces $h_\Gamma(4)-1<8r+\lf{r/7}$; otherwise the deficits of
+$h_\Gamma$ would add up to at most $\pi_r$ (Lemma~\ref{lem:twobranches}).
+The quadratic Veronese image of $\Gamma$ then spans $\PP^R$ and has
+quadratic excess $\gamma'$ with $R+\gamma'\le5r+\lf{r/7}$. The inverse
+theorem applies when $d\ge7(R+\gamma')+2$, and
+$7(5r+\lf{r/7})+2\le36r+2$.
+
+\emph{$81$ and $22$.} After projection, the excess is bounded by
+$B=6\gamma$ (Lemma~\ref{lem:twostep}), and restoring the coordinates
+needs $r\ge4B+3$ and $d-r\ge12B+10+\lc{3B/2}=81\gamma+10$. Since
+$\gamma\le2\alpha-1$ and $d-r\ge2r+\alpha+2$ in the relevant case, this
+forces $2r+\alpha+2\ge81(2\alpha-1)+10$, that is, roughly $r\ge81\alpha$.
+For $r\ge22\alpha$ and $2r+11\alpha\le d\le4r+3\alpha$ we have
+$2\gamma<3\alpha$, and we use the sharper form
+$B=\lf{2\gamma+(2\gamma+1)^2/m}$ of the same lemma, with
+$m=d-2r-1-\gamma$. In the case $\gamma\ge\alpha$ it gives
+$B\le3.4\alpha-1$ and
+\[
+ 12B+10+\lc{3B/2}-2\gamma\le42.9\alpha-2\le2r-\alpha+2\le d-r-2\gamma ;
+\]
+the middle inequality is where $r\ge22\alpha$ comes from. For
+$d\ge4r+3\alpha+1$ we use Theorem~\ref{thm:points}(A).
+
+\emph{$17$.} For the geometric genus the residual series handles all
+$d\le3r-\alpha+1$, and a second residual argument handles
+$d<\frac65(3r+\alpha)$ when $\gamma\ge\alpha$; below $\frac65(3r+\alpha)$
+with $\gamma<\alpha$ the projection method has room to spare. In the
+remaining range
+$\frac65(3r+\alpha)\le d\le4r+3\alpha$, where $2\gamma<3\alpha$, one has
+$m\ge26.4\alpha$, so $B\le(3+9/26.4)\alpha-1$, and the requirement
+$12B+10+\lc{3B/2}\le d-r$ with $d-r\ge2.6r+1.2\alpha$ holds once
+$r\ge17\alpha$.
+
+\emph{$3\alpha$.} At $d=2n+2\alpha-1$, after completion as in
+Lemma~\ref{lem:completeC}, the residual series has dimension
+$p\ge\alpha+1$ and degree at most $2p+\theta$ with $\theta=d-2n=2\alpha-1$.
+Castelnuovo's bound for its image gives
+$n\le\theta+\sum_{i\ge1}(\theta+1-i(p-1))_+\le3\alpha-1$ if the residual
+map is birational, which is impossible when $n\ge3\alpha$.
+
+\emph{An extremal case.} The complete intersection $C$ of four general
+quadrics in $\PP^5$ has $d=16$ and $g=17$. With $\alpha=3$ we have
+$d=2n+2\alpha=16$, $\pi_3(16,5)=15$ and $\pi_4(16,5)=17$. Thus $C$
+satisfies the single inequality $g>\pi_3$ but not the simultaneous one,
+and indeed $C$ lies on no integral surface of degree at most $7$
+(Example~\ref{ex:fourquadrics}). Its general hyperplane section has
+$h_\Gamma(2)=15-4=11=3r-1$, just above the range $h_\Gamma(2)\le3r-2$ of
+Petrakiev's point-set conjecture.
+
+\subsection{Organization}
+Section~\ref{sec:thresholds} compares the two formulations and gives the
+counterexamples to the single-index version. Section~\ref{sec:prelim}
+collects notation and the tools shared by all proofs: uniform position,
+the product bound, the first drop of the Hilbert function, curves
+through the points of $\Gamma$, and the lifting theorem.
+Section~\ref{sec:inverse} proves the quadratic inverse theorem.
+Sections~\ref{sec:A}, \ref{sec:B} and \ref{sec:residual} prove
+Theorems~\ref{thmA}, \ref{thmB} and \ref{thmC}. Section~\ref{sec:open}
+contains brief concluding remarks.
+
+\section{Two formulations and their thresholds}\label{sec:thresholds}
+
+For $1\le\alpha<r$, Conjecture~\ref{conj:EH} requires
+$g>\pi_\beta(d,n)$ at every index $\alpha\le\beta\le r$, whereas
+\cite[Conjecture~2.9 and \S2.3]{Pe} uses the single inequality
+$g>\pi_\alpha(d,n)$ in the same degree range $d\ge2r+2\alpha+1$. In this section we show that the two numerical
+hypotheses agree except in two thresholds, and that at both thresholds
+the single-index statement has counterexamples. We begin with a way of
+writing the numbers $\pi_\beta$ as sums of local contributions, which we
+use throughout the paper.
+
+\subsection{The Eisenbud--Harris numbers as sums of weights}
+For integers $B\ge0$ and $t$ put
+\[
+ w(B,t)=\max\{0,\;B-1-t,\;B-\lc{t/2}\}.
+\]
+
+\begin{lemma}[Weights]\label{lem:weights}
+Let $r\ge2$.
+\begin{enumerate}
+\item[\rm(a)] For $0\le\beta<r$ and $d>r+\beta$,
+ $\pi_\beta(d,n)=\sum_{j\ge1}w\big(\beta,\,j(r+\beta)-d\big)$.
+\item[\rm(b)] In each comparison assume $d>r+\beta$ for all indices
+ $\beta$ being compared. For fixed $j$ the $j$-th term in {\rm(a)} does
+ not increase when $\beta<r$ increases, and the first term $d-1-r$ is
+ independent of $\beta$. In particular
+ $\pi_0\ge\pi_1\ge\cdots\ge\pi_{r-1}$ for $d>2r-1$, and
+ $\pi_{\alpha-t}(d,n+t)\le\pi_\alpha(d,n)$ for $0\le t\le\alpha<r$ and
+ $d>r+\alpha$.
+\item[\rm(c)] For $d>2r$, put $t_j=2rj-d$. Then
+ $\pi_r(d,n)=\sum_{j\ge1}w^{\rm top}_j$, where
+ \[
+ w^{\rm top}_j=w(r+1,t_j)-\ind_{\{j=1\}}
+ -\ind_{\{t_j\ \text{even},\ 2\le t_j\le2r-2\}} .
+ \]
+ In particular $w^{\rm top}_1=d-1-r$ and
+ $w^{\rm top}_j\ge\big(d-(2j-1)r\big)_+$ for $j\ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $E=r+\beta$, $m=\lf{(d-1)/E}$ and $\epsilon=d-1-mE$. For
+$j\le m$ the argument $t=jE-d$ is negative and the term equals
+$\beta-1-t$; these terms sum to $\binom m2E+m(\epsilon+\beta)$. At
+$j=m+1$ we have $t=E-1-\epsilon\ge0$ and the term is
+$\max\big(0,\lf{(\beta-r+1+\epsilon)/2}\big)$. For $j\ge m+2$ we have
+$t\ge E>2\beta$, so the term vanishes.
+
+(b) The first term is $d-1-r$. For $j\ge2$, increasing $\beta$ by one
+increases the argument by at least two, so the term cannot increase. For
+the last assertion note that $E=r+\alpha$ is unchanged when $(r,\alpha)$ is
+replaced by $(r+t,\alpha-t)$, while the constant $B$ in the weights
+decreases.
+
+(c) For $j\le m$, with $m,\epsilon$ formed with $E=2r$, the terms are
+$r-t_j$, and their sum minus one is $rm^2+m(\epsilon+1)-1$, which is the
+part $\binom m2\,2r+m(\epsilon+r+1)-1$ of \eqref{eq:pitop}. Inserting
+$t_{m+1}=2r-1-\epsilon$ gives $\lf{(2+\epsilon)/2}+\ind_{\{\epsilon=2r-1\}}$
+at $j=m+1$, and at $j=m+2$ the only nonzero term occurs for $t=2r$ and
+equals one, which happens exactly when $\epsilon=2r-1$. The sum is
+\eqref{eq:pitop}. Finally, for $j\ge2$ a unit is subtracted only when
+$t_j\ge2$ is even, and then $w(r+1,t_j)\ge r+1-t_j/2$. Hence
+$w^{\rm top}_j\ge r-t_j=d-(2j-1)r$ in all cases.
+\end{proof}
+
+We write $w_j=w(\alpha,j(r+\alpha)-d)$ for $\alpha<r$ and $w_j=w^{\rm top}_j$
+for $\alpha=r$, so that $\pi_\alpha=\sum_{j\ge1}w_j$ in both cases.
+
+\subsection{Comparison of the two hypotheses}
+
+\begin{proposition}\label{prop:compare}
+Let $r\ge2$, $1\le\alpha<r$ and $d\ge2r+2\alpha+1$. Then
+\[
+ \max_{\alpha\le\beta\le r}\pi_\beta(d,r+1)-\pi_\alpha(d,r+1)
+ =\begin{cases}
+ 1&\text{if } d=2r+2\alpha+1,\\
+ 2&\text{if } d=4r\text{ and }\alpha=r-1,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:weights}(b) the numbers $\pi_\beta$ decrease for
+$\beta<r$, so we only have to compare $\pi_\alpha$ with $\pi_r$.
+
+\emph{Degrees below $4r$.} Write $c=r-\alpha$ and $x=4r-d$, so that
+$1\le x\le2c-1$. Then $\pi_r=4r-1-x-\lf{x/2}$. Keeping only the first two
+terms of $\pi_\alpha$ gives
+\[
+ \pi_\alpha-\pi_r\ \ge\ c-1-\lc{x/2}.
+\]
+This is nonnegative unless $x=2c-1$, that is $d=2r+2\alpha+1$. There
+$m=2$ and $\epsilon=0$ at the index $\alpha$, equality holds, and the
+difference is $-1$.
+
+\emph{Degree $4r$.} Now $\pi_r=4r+1$. The first two terms of $\pi_\alpha$
+give $\pi_\alpha-\pi_r\ge c-3$. For $c=2$ the third term is at least one,
+since $w(r-2,2r-6)\ge1$. For $c=1$ one finds $\pi_{r-1}=4r-1$.
+
+\emph{Degrees at least $4r+1$.} By Lemma~\ref{lem:weights}(c) the
+summands of $\pi_r$ are $w(r+1,t)$, $t=2rj-d$, with one subtracted at
+$j=1$ and one subtracted when $t$ is even and $2\le t\le2r-2$. Compare
+them with the terms $w(r-1,t-j)$ of $\pi_{r-1}$. At $j=1,2$ they agree.
+For $j\ge4$ the decrease of the argument by $j$ offsets the decrease of
+$B$ by two in both expressions inside the maximum. At $j=3$ the same
+holds for $t<0$ or $t$ odd. For $t=0$ we have $w(r-1,-3)=r+1$. For
+positive even $t$, the inequality $t\le2r-1$ ensures the subtraction of
+one in the last-index term, which exactly compensates the one-unit
+shortfall coming from the ceiling. Thus $\pi_{r-1}\ge\pi_r$, and hence
+$\pi_\alpha\ge\pi_r$.
+\end{proof}
+
+A difference between the numerical hypotheses need not by itself yield
+a geometric counterexample. At both thresholds, however, it does, as we
+now show.
+
+\subsection{Counterexamples to the single-index version}
+
+\begin{example}[Four quadrics in $\PP^5$]\label{ex:fourquadrics}
+Let $C\subset\PP^5$ be the complete intersection of four general
+quadrics. By Bertini, $C$ is a smooth integral curve, and its ideal is
+generated by the four quadrics; in particular $C$ spans $\PP^5$. It has
+degree $16$, and by adjunction $K_C=\OO_C(2)$, so $g=17$. For $\alpha=3$
+the degree threshold is $2n+2\alpha-1=15$, and
+\[
+ \pi_3(16,5)=7+2(1+3)=15<g .
+\]
+Suppose an integral surface $T$ of degree at most $7$ contains $C$. If
+some quadric $Q$ through $C$ does not contain $T$, then $T\cap Q$ is a
+curve of degree at most $14<16$ containing $C$, which is absurd. Hence
+$T$ lies in all four quadrics, whose common zero locus is the curve $C$.
+This contradiction shows that $C$ violates the single-index statement.
+Taking three of the four quadrics shows that the smallest degree of a
+surface containing $C$ is $8$. On the other hand $\pi_4(16,5)=17=g$, so
+the hypothesis of Conjecture~\ref{conj:EH} fails, with equality at the
+last index.
+\end{example}
+
+The same phenomenon occurs in every dimension and at both thresholds.
+
+\begin{theorem}\label{thm:K3}
+For each $r\ge4$ there are smooth nondegenerate curves in $\PP^{r+1}$
+with the following invariants, each lying on no integral surface of
+degree less than $2r$:
+\[
+\begin{array}{c|c|c|c|c}
+d &g &\alpha&\pi_{r-1}(d,r+1)&\pi_r(d,r+1)\\ \hline
+4r-1 &4r-2&r-1&4r-3&4r-2\\
+4r   &4r+1&r-1&4r-1&4r+1
+\end{array}
+\]
+The first degree is the minimal degree $2r+2\alpha+1$ itself. Both
+curves satisfy $g>\pi_{r-1}$ and violate the single-index statement,
+whose bound on the surface degree is $r+\alpha-1=2r-2$; both attain
+equality $g=\pi_r$ at the last index.
+\end{theorem}
+
+\begin{proof}
+We use Knutsen's existence theorem for curves on K3 surfaces
+\cite[Theorem~1.1]{Kn}, with his $n$ equal to our $r$. For $d=4r-1$ the
+genus $4r-2$ is strictly below $d^2/(4r)=4r-2+1/(4r)$, and the
+exceptional pair $(2r+1,r+1)$ does not occur; this is case (iv) of that
+theorem. For $d=4r$ we use case (i) with $k=1$ and his $m$ equal to $r$.
+In both cases the final part of the theorem gives a smooth K3 surface
+$S\subset\PP^{r+1}$ of degree $2r$, cut out by quadrics, containing a
+smooth integral curve $C$ with the indicated degree and genus. Since
+$d>2r$, no hyperplane containing $C$ can cut $S$ properly, so $C$ spans
+$\PP^{r+1}$.
+
+Suppose an integral surface $T$ of degree at most $2r-1$ contains $C$.
+Since $2\deg T<d$, every quadric containing $S$ contains $T$, as in
+Example~\ref{ex:fourquadrics}. Hence $T\subseteq S$, so $T=S$, which
+contradicts the degree. This also excludes reducible or nonreduced pure
+two-dimensional schemes of smaller degree, by taking a reduced component
+containing $C$.
+The numbers in the table follow from \eqref{eq:pi} and \eqref{eq:pitop}
+with $m=2$, $\epsilon=0,1$ at the index $r-1$ and $m=1$,
+$\epsilon=2r-2,2r-1$ at the index $r$.
+\end{proof}
+
+\begin{remark}
+The footnote to the Main Conjecture in \cite[p.~132]{EH} singles out the
+range $d\ge4n-3$ in connection with monotonicity. The largest degree in
+Theorem~\ref{thm:K3} is $4n-4$, and by Proposition~\ref{prop:compare}
+the two formulations agree for all $d\ge4n-3$. The examples also
+illustrate why Petrakiev's point-set conjecture carries a separate
+restriction on the quadratic excess: for the four quadrics in $\PP^5$
+a general hyperplane section has $h_\Gamma(2)=15-4=11$, above the maximum
+value $10$ allowed in \cite[Conjecture~2.10]{Pe}.
+\end{remark}
+
+\section{Preliminaries}\label{sec:prelim}
+
+This section collects what the three proofs have in common. After fixing
+notation we recall uniform position and the resulting bounds on Hilbert
+functions (\S\ref{ss:uniform}). We then isolate the first degree in which
+the Hilbert function of $\Gamma$ grows slowly (\S\ref{ss:firstdrop}),
+show that any nondegenerate curve in the corresponding base locus passes
+through all points of $\Gamma$ (\S\ref{ss:incidence}), and prove the
+lifting theorem used in step~3 of the outline (\S\ref{ss:lifting}).
+
+\subsection{Notation}\label{ss:notation}
+The following notation is used throughout. Letters introduced inside a
+proof or a single section are local to it.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+$C\subset\PP^n$, $r=n-1$ & nondegenerate integral curve of degree $d$\\
+$N$ & $d-1$\\
+$p_a(C)$, $g$ & arithmetic genus; genus of the normalization\\
+$\pi_\beta=\pi_\beta(d,n)$ & Eisenbud--Harris numbers \eqref{eq:pi}, \eqref{eq:pitop}\\
+$\Pi_\alpha$ & $\max_{\alpha\le\beta\le r}\pi_\beta$\\
+$w(B,t)$, $w_j$ & weights, $\pi_\alpha=\sum_j w_j$ (Lemma~\ref{lem:weights})\\
+$\Gamma\subset\PP^r$ & general hyperplane section of $C$, or a symmetric set\\
+$h_i=h_\Gamma(i)$ & Hilbert function of $\Gamma$\\
+$f_i=h_i-1$, $s_i=h_i-h_{i-1}$ & shifted values, increments\\
+$v_i=d-h_i$ & deficits\\
+$W$, $W^i$ & linear evaluations on $\Gamma$, their products; $\dim W^i=h_i$\\
+$X_j=V(I_\Gamma(j))$ & base scheme of the degree $j$ forms through $\Gamma$\\
+$\gamma=h_2-2r-1$ & quadratic excess of $\Gamma$\\
+$B_r(e)$ & $\sum_{i\ge1}(e-1-i(r-1))_+$, Castelnuovo's bound\\
+$z_+=\max(0,z)$ &
+\end{tabular}
+\end{center}
+
+For Riemann--Roch, Serre duality, Clifford's theorem, Bertini's theorem and
+the classification of surfaces we refer to \cite{Ha}. Products of linear
+subspaces of a ring or field always denote the linear
+span of the products.
+
+\subsection{Uniform position and the product bound}\label{ss:uniform}
+
+\begin{definition}
+Let $k'$ be a field of characteristic zero. A set $\Gamma$ of $d$
+geometric points spanning $\PP^r$ is \emph{symmetric over $k'$} if it is
+a single closed point of $\PP^r_{k'}$ whose Galois closure acts on the
+$d$ geometric points as the full symmetric group $S_d$.
+\end{definition}
+
+If $\Gamma$ is symmetric with residue field $F$, $[F:k']=d$, the values
+of the coordinates at the point, in any trivialization, span a
+$k'$-subspace $W\subset F$ of dimension $r+1$, and $\dim W^j=h_\Gamma(j)$.
+After extending scalars to a splitting field, products become
+coordinatewise products of evaluation vectors.
+
+\begin{lemma}[Uniform position]\label{lem:uniform}
+Let $\Gamma$ be the general hyperplane section of a nondegenerate integral
+curve $C\subset\PP^n$, defined over the function field $K$ of the dual
+projective space. Then $\Gamma$ is symmetric over $K$. More generally, the
+general hyperplane sections of finitely many distinct integral
+nondegenerate curves have as joint monodromy group the product of the
+corresponding symmetric groups.
+\end{lemma}
+
+This is the classical uniform position theorem in characteristic zero, in
+its symmetric monodromy form; see \cite{EH}, \cite[\S2.1]{Pe} and,
+for the joint statement, \cite[Theorem~2]{En}.
+
+\begin{lemma}[Independent evaluations]\label{lem:indep}
+Let $\Gamma$ be symmetric over $k'$ with residue field $F$. A $k'$-subspace
+of $F$ of dimension $b$ has independent evaluations on any $b$ of the $d$
+geometric points. The same holds after fixing some of the points and
+keeping the remaining orbit. In particular $\Gamma$ is in linear general
+position.
+\end{lemma}
+
+\begin{proof}
+Some $b$ evaluations are independent, and the Galois group permutes the
+$b$-element subsets transitively.
+\end{proof}
+
+\begin{lemma}[Product bound]\label{lem:product}
+Let $\Gamma$ be symmetric with residue field $F$ of degree $d$, and let
+$U,V\subset F$ be nonzero subspaces. Then
+\begin{equation}\label{eq:cd}
+ \dim UV\ge\min(d,\dim U+\dim V-1).
+\end{equation}
+The same holds for any two nonzero spaces of evaluation vectors on the
+same $d$ points which both have independent evaluations up to their
+ranks. If $U,V$ are nonzero finite-dimensional spaces of rational functions on an integral
+curve over an algebraically closed field, then
+$\dim UV\ge\dim U+\dim V-1$.
+\end{lemma}
+
+\begin{proof}
+To separate one of at most $\dim U+\dim V-1$ positions, split the
+others into two groups of at most $\dim U-1$ and $\dim V-1$ positions,
+and choose an element of each factor that vanishes on its group and is
+nonzero at the designated position. For function fields take bases of
+$U$ and $V$ with distinct orders of vanishing at a smooth point.
+\end{proof}
+
+\begin{lemma}[Hilbert function of a curve]\label{lem:castelnuovo}
+Let $Y\subset\PP^r$ be an integral nondegenerate curve of degree $e$, and
+let $\Delta$ be a general hyperplane section of $Y$. Then
+\begin{equation}\label{eq:inc}
+ h_Y(j)-h_Y(j-1)\ \ge\ h_\Delta(j)\ \ge\ \min(e,\,1+j(r-1)).
+\end{equation}
+Consequently $h_Y(j)\ge je+1-B_r(e)$ for all $j\ge1$ and
+$p_a(Y)\le B_r(e)$. If $Y$ is defined over a field $k'$, every Galois
+orbit of more than $B_r(e)$ points of $Y$ consists of smooth points.
+\end{lemma}
+
+\begin{proof}
+Multiplication by the equation of the hyperplane is injective on the
+homogeneous coordinate ring of $Y$, and the quotient maps onto the
+coordinate ring of $\Delta$. The second inequality follows from
+Lemma~\ref{lem:product}, since $\Delta$ is symmetric by
+Lemma~\ref{lem:uniform}. Summing gives the bound on $h_Y(j)$, and
+comparing with $h_Y(j)=je+1-p_a(Y)$ for large $j$ gives Castelnuovo's
+bound $p_a(Y)\le B_r(e)$ \cite{EH}. The singular locus is defined
+over $k'$ and has fewer than $B_r(e)+1$ points, so it contains no orbit
+of larger size.
+\end{proof}
+
+Applied to $C$ itself the same argument gives the basic inequalities of
+the paper.
+
+\begin{lemma}[Genus bound]\label{lem:genineq}
+For the general hyperplane section $\Gamma$ of $C$,
+\begin{equation}\label{eq:genineq}
+ f_1=r,\qquad f_{i+j}\ge\min(N,f_i+f_j),\qquad
+ p_a(C)\le\sum_{i\ge1}v_i .
+\end{equation}
+In particular $v_{i+1}\le(v_i-r)_+$.
+\end{lemma}
+
+\begin{proof}
+The middle inequality is Lemma~\ref{lem:product} applied to $W^i$ and
+$W^j$. The genus bound follows from $h_C(m)\ge1+\sum_{i=1}^mh_\Gamma(i)$,
+by the first inequality of \eqref{eq:inc}, and $h_C(m)=md+1-p_a(C)$ for
+large $m$.
+\end{proof}
+
+We also need two product estimates for linear series on curves.
+
+\begin{lemma}[Filtration by a subfield]\label{lem:filtration}
+Let $L'\subset L$ be function fields of curves over $k$, let
+$W\subset L$ and $U\subset L'$ be nonzero finite-dimensional
+$k$-subspaces, and let $q=\dim_{L'}L'W$. Then
+\[
+ \dim WU\ge\dim W+q(\dim U-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Take an $L'$-basis of $L'W$ consisting of elements of $W$ and filter $W$
+by its intersections with the $L'$-spans of the initial segments. Each
+successive quotient is a nonzero subspace of a copy of $L'$, and the
+function field case of Lemma~\ref{lem:product} applies to its product
+with $U$. Adding the $q$ estimates gives the claim.
+\end{proof}
+
+\begin{lemma}[Mixed product]\label{lem:mix}
+Let $1\in U\subseteq V$ be spaces of rational functions on a smooth
+projective curve over $k$, of dimensions $s$ and $h$, such that $U$
+generates the function field. Let $G$ be the minimal effective pole
+divisor of $V$ and $e=\deg G$. Then
+\[
+ \dim UV\ge s+\min\big(e,\;h-1+\min(s,h-1)-1\big).
+\]
+\end{lemma}
+
+\begin{proof}
+The base point free series $V$ in $|G|$ is birational. Choose a general
+hyperplane section of its image and pull back the $e$ distinct points.
+The hyperplane equation times $U$ spans an $s$-dimensional subspace of
+the kernel of restriction of $UV$ to these points. On the section, $V$ has rank
+$h-1$, since a section vanishing on it is proportional to the equation.
+The rank of $U$ is $\min(s,h-1)$, since a general equation lies outside a
+given proper subspace. By monodromy over the parameter field both
+restrictions have independent evaluations up to their ranks, and
+Lemma~\ref{lem:product} applies.
+\end{proof}
+
+\subsection{The first drop}\label{ss:firstdrop}
+We now locate the degree in which the Hilbert function of $\Gamma$ first
+grows slowly. The genus hypothesis forces such a degree to exist with
+a large deficit, and the deficit is what will eventually produce a
+curve of low degree.
+
+\begin{lemma}[First drop]\label{lem:firstdrop}
+Let $1\le\alpha\le r$, $d\ge2r+2\alpha+1$ and $p_a(C)>\Pi_\alpha(d,n)$.
+For $\alpha<r$ let $j\ge2$ be the first index with $s_j<r+\alpha$. For
+$\alpha=r$ use the threshold $2r-1$ at $j=2$ and $2r$ for $j\ge3$. Write
+$s=s_j=r+\eta$. Then
+\[
+ r\le s\le r+\alpha-1,\qquad v_j\ge\eta+2,\qquad d\ge j(s+1)+1 .
+\]
+If $s=2r-2$, then $d\ge4r+1$. If $s=2r-1$, then $j\ge3$, $h_{j-1}\ge3r$
+and $v_j\ge r+2$.
+\end{lemma}
+
+\begin{proof}
+Such an index exists because $h_i=d$ for large $i$. We compare the
+deficits $v_i$ with the weights $w_i$ of Lemma~\ref{lem:weights}; if
+$v_i\le w_i$ for all $i$, Lemma~\ref{lem:genineq} gives
+$p_a(C)\le\pi_\alpha$, a contradiction.
+
+First let $\alpha<r$ and $E=r+\alpha$. Expanding the weights,
+\[
+ w_i=\max\big(0,\,d-iE+\alpha-1,\,\alpha+\lf{(d-iE)/2}\big).
+\]
+Before the drop, $h_i\ge1+iE-\alpha$, so $v_i\le w_i$ for $i<j$. Hence
+$v_j>0$, and $s\ge r$ by Lemma~\ref{lem:genineq}. If $v_j\le s-r+1$, then
+$v_j\le\alpha\le r-1$ and all subsequent deficits vanish. Moreover
+\[
+ 2v_j\le d-h_{j-1}-r+1\le d-jE+2\alpha,
+\]
+so $v_j\le w_j$, a contradiction. This proves $v_j\ge\eta+2$. Using
+$d=h_{j-1}+s+v_j$ and $h_{j-1}\ge r+1+(j-2)(s+1)$ gives
+$d\ge j(s+1)+1$.
+
+If $s=2r-2$, then $\alpha=r-1$. The only degrees to exclude are $4r-1$
+and $4r$, in which $j=2$. There $h_2=3r-1$, $h_3\ge\min(d,4r-1)$ and
+$h_4=d$. The sums of the deficits are at most $4r-2$ and $4r+1$
+respectively, which are exactly the two values of $\pi_r$
+(by \eqref{eq:pitop}). This contradicts $p_a(C)>\pi_r$.
+
+Now let $\alpha=r$, so $d\ge4r+1$. With $z_i=2ri-d$, the weights of
+Lemma~\ref{lem:weights}(c) read
+\[
+ w_i=\max\big(0,\,r-z_i,\,r+1-\lc{z_i/2}\big)
+     -\ind_{\{i=1\}}
+     -\ind_{\{z_i\ \text{even},\ 2\le z_i\le2r-2\}} .
+\]
+If $j=2$ the assertions follow from $s\le2r-2$ and the degree bound.
+Otherwise $h_i\ge2ri-r$ for $2\le i<j$, and $v_i\le w_i$ there, with
+$v_1=w_1$. Again $v_j>0$, $s\ge r$, and
+\[
+ v_j\le3r-s-z_j .
+\]
+If $v_j\le s-r+1$ then $v_j\le r$, and adding the two inequalities gives
+$v_j\le r+\lf{(1-z_j)/2}\le w_j$. There are no later deficits, which is
+impossible. For $s\le2r-2$ the degree calculation is the same as before.
+If $s=2r-1$, then $r+1\le v_j\le r+1-z_j$, so $z_j\le0$. Equality
+$v_j=r+1$ would give $v_j\le w_j$, $v_{j+1}\le1\le w_{j+1}$ and zero
+deficits thereafter. Thus $v_j\ge r+2$ and $d\ge2rj+1$. Here
+$h_{j-1}\ge h_2\ge3r$.
+\end{proof}
+
+\subsection{Curves through the points}\label{ss:incidence}
+The following theorem is what makes the base locus $X_j$ useful: once
+it contains some nondegenerate integral curve, that curve is unique,
+passes through every point of $\Gamma$ and has degree at most the
+increment $s_j$. The proof compares Hilbert functions of the curve and
+of the points, and then excludes the possibility that the curve misses
+the points by a counting argument with spans of subsets of $\Gamma$.
+
+\begin{theorem}[Incidence]\label{thm:incidence}
+Let $\Gamma\subset\PP^r$, $r\ge2$, be a symmetric set of $d$ points. Fix
+$j\ge2$ with $h_j<d$ and write $s=s_j=r+\eta$. Assume $s\le2r-1$, and
+$s\le2r-2$ if $j=2$. Then any geometrically integral nondegenerate curve
+$D\subset X_j$ is unique, descends to the ground field, contains $\Gamma$
+and has degree at most $s$. Moreover, any integral curve in $X_j$ whose
+span is a proper $u$-plane satisfies $u\le\eta$, with $u<\eta$ if
+$d-h_j\ge2$.
+\end{theorem}
+
+The $d$ evaluations of each degree are independent up to their rank
+(Lemma~\ref{lem:indep}), and $s\ge r$ by Lemma~\ref{lem:product}. When
+$d-h_j\ge2$, the existence of any positive-dimensional irreducible
+component of $X_j$ of span at least $\eta$ therefore suffices: a
+higher-dimensional component yields integral curves of the same span by
+general hypersurface sections of degree at least two.
+
+\begin{proof}
+Write $y=h_{j-1}$. Let $D$ be an integral curve in $X_j$. Restriction
+gives surjections from the spaces of forms on $\Gamma$ in degrees $j-1$
+and $j$ onto the spaces of forms on $D$; in degree $j-1$ this uses that a
+form of degree $j-1$ through $\Gamma$, multiplied by a linear form not
+vanishing on $D$, vanishes on $D$. Let $P\subset W^{j-1}$ be the kernel
+in degree $j-1$, and $p=\dim P$.
+
+\emph{A loss in one degree propagates to the next.} If $p>0$, then
+$\dim WP\ge r+p$. Indeed, multiplication on $W\times P$ has no
+nontrivial zero, even after splitting, since a nonzero element of $W$
+has at most $r$ zeros and a nonzero element of $W^{j-1}$ at most $y-1$,
+whereas $d>y+r$. Apply the projective dimension theorem to the kernel
+on $W\otimes P$ and the Segre variety. If $D$ spans a $u$-plane,
+products in its function field give
+\[
+ y-p+u\ \le\ h_D(j)\ \le\ y+s-r-p .
+\]
+In particular $u\le\eta$. Every degenerate $D$ has $p>0$, as one sees by
+taking a power of a linear equation of its span. For nondegenerate $D$
+we have shown
+\begin{equation}\label{eq:sameideal}
+ h_D(j-1)=y,\qquad I_D(j-1)=I_\Gamma(j-1).
+\end{equation}
+
+\emph{Excluding equality for proper spans.} Assume $u=\eta\ge1$ and
+$d-h_j\ge2$. Equality gives $\dim WP=r+p$. Also $p\ge2$: in degree two
+this follows from $u\le r-2$, and in higher degree the $(j-2)$nd power
+of a linear equation of the span times $W$ gives $r+1$ independent
+elements of $P$. Choose $p-2$ independent point evaluations on $P$ and
+let $P_0\subset P$ be the pencil vanishing there. The same evaluations
+are independent on $WP$, so $\dim WP_0=r+2$ by the lower bound above.
+
+Delete the $c$ common zeros of the pencil. We have $c\le y-2$, so
+$d-c\ge r+4$. Take the ratio $x$ of two general generators, both nonzero
+at all surviving positions. With $T$ the restriction of $W$ we have
+$\dim(T+xT)=r+2$. Each value of $x$ occurs at most $y-1-c$ times,
+whereas every nonzero element of $T$ has support at least
+$d-c-r>y-1-c$. Thus $T$ contains no nonzero $x$-stable subspace. The
+spaces $\{v:x^iv\in T,\ 0\le i\le m\}$ have nonincreasing dimension
+drops, starting at one, and zero intersection. A surviving vector at
+$m=r$ yields the basis $v,xv,\ldots,x^rv$. Hence these points lie on a
+rational normal curve. By symmetry the same holds for every $r+4$
+points, and uniqueness of the rational normal curve through $r+3$
+points in linear general position puts all of $\Gamma$ on a single such
+curve. Then $h_i=\min(d,ir+1)$, contrary to $\eta\ge1$.
+
+\emph{Degree, uniqueness and descent.} For a nondegenerate $D$ of degree
+$e$, linear general position of a general hyperplane section gives
+\[
+ y+\min(e,\,j(r-1)+1)\ \le\ h_D(j)\ \le\ y+s .
+\]
+Here the hyperplane equation times the forms of degree $j-1$ gives the
+first $y$ dimensions by \eqref{eq:sameideal}, and the remaining lower
+bound follows by separating points with $j$ linear forms. Since
+$j(r-1)+1>s$, we get $e\le s$. Two distinct nondegenerate curves would
+give the same inequalities for their union, with $e$ replaced by a
+number at least $2r$, which is impossible. Indeed the two general
+sections are jointly in linear general position by
+Lemma~\ref{lem:uniform}: their monodromy is the product of the two
+symmetric groups, and for each distribution of $r$ points one can choose
+independent points on the first section and complete from the second.
+Thus $D$ is unique, and therefore descends.
+
+\emph{Incidence.} We prove that $D$ contains $\Gamma$, first for $j=2$ and
+then for $j\ge3$. In the latter case, if $h_2<3r$, then $D$ lies in $X_2$
+by multiplying equations, and the degree two case applies. It is
+therefore enough to treat the following two situations, where we write
+$b=s-e+1$.
+\begin{itemize}
+\item For $j=2$ we have $1\le b\le r-1$ and $r-b\ge e-r+1$.
+\item For $j\ge3$ and $h_2\ge3r$, all quadrics through $D$ vanish on
+ $\Gamma$ by \eqref{eq:sameideal}. Thus $2e+1\ge3r$, whence
+ $1\le b\le\lf{(r+1)/2}$ and $r-b\ge e-r\ge1$.
+\end{itemize}
+We claim that the span of any $b$ points of $\Gamma$ meets $D$. Suppose
+otherwise, and let $V\subset W$ be the linear forms vanishing on that
+span. On the normalization of $D$ this is a base point free system of
+dimension $t+1$, where $t=r-b$. A general member cuts $e$ distinct smooth
+points $A$ on $D$. The restriction of $W$ to $A$ has rank $r$. Let $m$ be
+the rank of $W^{j-1}$ on $A$. We claim $t>e-m$. In degree two this
+follows from $m=r$. Otherwise $m\ge r+1$: after dividing by a
+nonvanishing linear form, the rank $r$ space contains $1$ and separates
+the $e>r$ points, and its square must grow, since a unital subalgebra
+separating all positions is the full coordinate algebra; the square is
+available because $j-1\ge2$.
+
+Group $A$ by the fibres of the map defined by $V$. There are at least
+$t$ groups, whose representatives are in linear general position on the
+image hyperplane; this includes $t=1$ with a single group. The
+restriction of $W^{j-1}$ to each group has full rank: a general fibre
+has constant length and rank, and losing even one dimension on each
+group would cost at least $t>e-m$. A dependence among the products
+$VW^{j-1}$ on $A$ with support $J$ meeting at least $t$ groups would
+pair two spaces of ranks $t$ and at least $|J|-(e-m)$ orthogonally on
+$J$, which is impossible. With fewer groups one can isolate a single
+group by $V$ and then use $W^{j-1}$ there. Thus all $e$ values are
+independent on $VW^{j-1}$. Adding the cutting section times $W^{j-1}$
+gives
+\[
+ y+e\ \le\ \dim(VW^{j-1})|_D\ \le\ \dim(VW^{j-1})|_\Gamma\ \le\ y+s-b=y+e-1 .
+\]
+This contradiction proves the claim about spans.
+
+Let $l\le b$ be the smallest number such that the span of some $l$
+points of $\Gamma$ meets $D$. By symmetry the span of every $l$-subset
+meets $D$. Among $r$ fixed points, the corresponding $\binom rl$
+intersections have disjoint supports in a single hyperplane section, by
+minimality. In degree two, $2\le l\le r-2$ is impossible since
+$\binom r2>2r-3\ge e$ for $r\ge4$. In higher degree, if $r\ge5$ then
+$2\le l\le\lf{(r+1)/2}$ is impossible since $\binom r2>2r-1$. For
+$r=3,4$ in higher degree the only remaining value above one is $l=2$.
+In that case $e\le2r-2$ and $h_D(2)\le2e+1<\binom{r+2}2$. A nonzero
+quadric vanishing on $D$ then contains all points of $\Gamma$ and every
+line joining two of them, by its third zero on that line. Taking $r+1$
+points as coordinate vertices forces the quadric to be zero. Thus, except
+in the following case, $l=1$, and transitivity proves incidence.
+
+\emph{The degree two case $l=r-1\ge2$.} Here $e=r$ and $s=2r-2$. The
+curve has degree $r$ and is a rational normal curve: on its
+normalization a line bundle of degree $r$ with $r+1$ independent
+sections forces genus zero by Riemann--Roch and Clifford's theorem.
+Identify $W$ with the binary forms of degree $r$. Write
+$p_i\in W^\vee$ for representatives of the points and let
+$L_D\subset\Sym^2W^\vee$ be the span of the squares of points of $D$. Its
+codimension in the span of the $p_i^2$ is $r-2$. Hence for every set $T$
+of $r-1$ of the fixed $r$ points there is a nonzero
+\[
+ M=\sum_{i\in T}c_ip_i^2\in L_D .
+\]
+As a functional on binary forms of degree $2r$, $M$ kills $W\,W(-T')$,
+where $T'$ is the support of the coefficients. If $T'\subsetneq T$,
+minimality makes $W(-T')$ base point free on the projective line, and
+two coprime members times $W$ already span all binary forms of degree
+$2r$, a contradiction. Thus the symmetric pairing $M$ has rank $r-1$.
+
+Let $g_T$ be the greatest common divisor of the two generators of
+$W(-T)$ and $b_T=\deg g_T$. After division the generators are coprime,
+so $W\,W(-T)$ consists of all forms of degree $2r$ divisible by $g_T$;
+this follows by counting the single generating syzygy of the coprime
+pair. The pairing $M$ therefore factors through restriction to the
+divisor of $g_T$, of length $b_T$, which gives $b_T\ge r-1$. For the $r$
+choices of $T$ these divisors have disjoint supports by minimality, and
+all lie on the same hyperplane section of degree $r$. This contradicts
+$r(r-1)>r$. Hence $l=1$, and transitivity finishes the proof.
+\end{proof}
+
+\subsection{Lifting}\label{ss:lifting}
+We now show that a curve of low degree through the general hyperplane
+section is the hyperplane section of a surface containing $C$. The idea
+is classical: varying the hyperplane moves the curve, and the curves sweep
+out a surface unless the characteristic map of the family is nonzero
+(compare Chiantini and Ciliberto \cite[Theorem~(0.2) and \S2]{CC}). We
+exclude a nonzero characteristic map by counting sections of two
+determinant line bundles. No normality of $C$ is needed, and the curve may
+be singular and defined only over a finite extension of the parameter
+field.
+
+\begin{theorem}[Lifting]\label{thm:lifting}
+Let $\Gamma$ be the general hyperplane section of $C$, contained in the
+hyperplane $H_0\cong\PP^r$. Suppose that over the algebraic closure of the
+parameter field there is an integral curve $D\subset H_0$ of degree $e$
+containing $\Gamma$. Assume $r\ge2$, $e\le2r-1$ and $d\ge3e+2$. Then $C$
+lies on an integral surface of degree $e$ whose geometric generic
+hyperplane section is $D$. If the normalization of $D$ has genus at most
+$r-2$, it suffices that $d\ge4e-2r+2$; this includes every $e\le2r-2$.
+\end{theorem}
+
+\begin{lemma}\label{lem:generated}
+If a vector bundle $\mathcal E$ of rank $\sigma$ on a smooth projective
+integral curve is generated by an $M$-dimensional space of global sections, then
+$h^0(\det\mathcal E)\ge M-\sigma+1$.
+\end{lemma}
+
+\begin{proof}
+Take $\sigma-1$ general members of the space. Dependence at a given point
+has codimension two in the space of choices, so the members are
+everywhere independent. They span a trivial subbundle with quotient
+$\det\mathcal E$, and the kernel on global sections has dimension
+$\sigma-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lifting}]
+\emph{Set-up.} After a finite separable extension we may take the
+normalization $X$ of $D$ and a lift to $X$ of every point of $\Gamma$.
+Over a smooth parameter open set $T$, finite \'etale over an open set of
+the dual projective space, we spread these data out to a smooth family of
+curves with disjoint sections and a map to the fixed $\PP^{r+1}$; this
+uses only finitely many coefficients. Shrinking $T$, the hyperplanes meet
+$C$ transversely at smooth points. All bundle calculations below take
+place on a geometric general fibre. Let $\varphi:X\to H_0$ be its map,
+$L=\varphi^*\OO_{H_0}(1)$, $g_X$ the genus of $X$ and $Z$ the sum of the
+$d$ chosen lifts. Since $\Gamma$ spans $H_0$, $D$ is nondegenerate, and
+Castelnuovo's bound gives
+\[
+ g_X\le\sum_{j\ge1}(e-1-j(r-1))_+=e-r\le r-1 .
+\]
+
+Let $V=H^0(H_0,\OO_{H_0}(1))$. After scaling the equation of the
+hyperplane, the tangent space of the parameter base at the chosen
+hyperplane is identified with $V$. Put
+\[
+ M=\ker(V\otimes\OO_X\to L),\qquad
+ T_0=\operatorname{sat}_{\varphi^*T_{H_0}}\big(d\varphi(T_X)\big),\qquad
+ \mathcal N=\varphi^*T_{H_0}/T_0 .
+\]
+Here the saturation is the line subbundle that agrees with the image of
+the tangent bundle generically. Write $\deg T_0=2-2g_X+\epsilon$ with
+$\epsilon\ge0$; this holds since the normalization map is generically
+immersive.
+
+\emph{The characteristic map.} The differential of the total map, modulo
+$T_0$, factors through the tangent space of the base, since the fibre
+differential is killed. Its composition with the normal projection to
+$\varphi^*N_{H_0/\PP^{r+1}}=L$ is the evaluation map up to sign, as one
+sees by differentiating the equation of the hyperplane. Its restriction
+to $M$ therefore gives
+\[
+ \psi:M\longrightarrow\mathcal N .
+\]
+At each marked lift the section of the family maps to $C$. In a direction
+of hyperplanes vanishing at the marked point, its derivative is tangent
+both to $H_0$ and to $C$, and hence is zero by transversality. Thus
+$\psi$ vanishes at $Z$. This needs no smoothness of $D$ there.
+
+Let $\tau$ be the generic rank of $\psi$. The generic rank of the total
+differential is $2+\tau$: one direction along the fibre, one normal to
+the hyperplane. If $\tau=0$, separability shows that the image closure
+is an integral surface. It contains $C$, since the moving marked points
+sweep out $C$. By Bertini the general hyperplane section of the surface
+is integral and contains $D$, so it equals $D$.
+
+\emph{The two determinants.} Suppose $\tau\ge1$. Let $P$ be the
+saturation of the image of $\psi$ in $\mathcal N$ and $\mathcal K=\ker\psi$.
+Since $P$ is a subbundle, $M/\mathcal K$ maps generically isomorphically
+into $P(-Z)$. In particular
+\[
+ \deg(M/\mathcal K)\le\deg P-\tau d .
+\]
+Put $\mathcal F=(V\otimes\OO_X)/\mathcal K$, a generated bundle of rank
+$\tau+1$. No nonzero constant section lies in $\mathcal K$, by
+nondegeneracy. The quotient of $\mathcal F$ by $M/\mathcal K$ is $L$, so
+Lemma~\ref{lem:generated} gives
+\[
+ h^0(\det\mathcal F)\ge r+1-\tau,\qquad
+ \deg\det\mathcal F\le e+\deg P-\tau d .
+\]
+
+Take the preimage of $P$ in $\varphi^*T_{H_0}$ and then, after twisting by
+$L^{-1}$, its preimage under the Euler sequence
+\[
+ 0\to L^{-1}\to V^\vee\otimes\OO_X\to\varphi^*T_{H_0}\otimes L^{-1}\to0 .
+\]
+The resulting bundle $\mathcal E$ has rank $\tau+2$. The map
+$V\to H^0(\mathcal E^\vee)$ is injective, since $L^{-1}\subset\mathcal E$
+and $D$ spans $H_0$. Hence
+\[
+ h^0(\det\mathcal E^\vee)\ge r-\tau,\qquad
+ \deg\det\mathcal E^\vee=(\tau+2)e+2g_X-2-\epsilon-\deg P .
+\]
+With $\mathcal L_1=\det\mathcal F$ and $\mathcal L_2=\det\mathcal E^\vee$
+we obtain
+\begin{equation}\label{eq:sumdet}
+ \deg\mathcal L_1+\deg\mathcal L_2\le(\tau+3)e+2g_X-2-\tau d .
+\end{equation}
+For $\tau\ge2$ the right side is at most $-e+2g_X-6<0$, which is
+impossible for generated line bundles.
+
+For $\tau=1$, $h^0(\mathcal L_1)\ge r>g_X$ shows that $\mathcal L_1$ is
+nonspecial, so $\deg\mathcal L_1\ge r+g_X-1$. Also
+$h^0(\mathcal L_2)\ge r-1$. If $\mathcal L_2$ is nonspecial,
+$\deg\mathcal L_2\ge r+g_X-2$; otherwise Clifford's theorem gives
+$\deg\mathcal L_2\ge2r-4\ge r+g_X-3$. Consequently
+\[
+ 2r+2g_X-4\le\deg\mathcal L_1+\deg\mathcal L_2\le e+2g_X-4\le2r+2g_X-5,
+\]
+a contradiction.
+
+\emph{The sharper bound.} Assume $g_X\le r-2$. If $\tau=1$, both line
+bundles are nonspecial, so the lower bound is $2r+2g_X-3$, whereas
+\eqref{eq:sumdet} gives at most $2r+2g_X-4$. For $\tau\ge2$ the
+elementary estimate $h^0(\mathcal L)\le\deg\mathcal L+1$ for an effective
+line bundle gives the lower bound $2r-2\tau-1$. At $\tau=2$ the
+difference between this bound and the upper bound in \eqref{eq:sumdet}
+is at least $3e-2r-2g_X+1\ge e+1$, and the difference increases with
+$\tau$ since $d-e>2$.
+\end{proof}
+
+\begin{remark}\label{rem:liftuse}
+At a first drop of order $j\ge3$ (Lemma~\ref{lem:firstdrop}) we have
+$s\le2r-1$ and $d\ge j(s+1)+1\ge3s+4$. Hence any integral curve through
+$\Gamma$ of degree $e\le s$ lifts by Theorem~\ref{thm:lifting}.
+\end{remark}
+
+\section{A quadratic inverse theorem}\label{sec:inverse}
+
+In this section $\Gamma\subset\PP^r$ is a symmetric set of $d$ points over a
+field $k$ of characteristic zero, not necessarily the general hyperplane
+section of a curve. Its quadratic Hilbert function is at least
+$\min(d,2r+1)$ by the product bound. We show that a small excess over this value forces
+$\Gamma$ onto a curve of small degree, provided there are linearly many
+points.
+
+\begin{theorem}[Quadratic inverse theorem]\label{thm:inverse}
+Let $\Gamma\subset\PP^r$ be symmetric over $k$, with
+\[
+ r\ge2,\qquad h_\Gamma(2)=2r+1+\gamma,\qquad 0\le\gamma\le r-2,\qquad
+ d\ge7(r+\gamma)+2 .
+\]
+Then there is a unique geometrically integral curve of degree at most
+$r+\gamma$ through $\Gamma$, and it is defined over $k$.
+\end{theorem}
+
+The bound $\gamma\le r-2$ is the natural limit of the incidence theorem
+(Theorem~\ref{thm:incidence}) in degree two. Petrakiev's point-set
+conjecture \cite[Conjecture~2.10]{Pe} concerns the same situation, with
+$\gamma\le r-3$ and only $d\ge2r+2\gamma+3$ points; Theorem~\ref{thm:inverse}
+requires more points.
+
+\emph{Strategy.} By the incidence theorem it is enough to find some
+nondegenerate integral curve in the base locus of the quadrics through
+$\Gamma$. We argue by induction on $\gamma$, fix a general pencil $a,b$ of
+linear forms, and put $x=b/a$. There are two cases.
+
+If the pencil generates the cubic evaluations from the quadratic ones,
+then multiplication by $x$ is the only new operation in passing to higher
+degrees. We encode it as multiplication by an indeterminate $z$ on a free
+$k[z]$-module, and multiplication by the other linear forms as commuting
+operators on this module. The joint spectrum of these operators is a
+curve, and evaluation at $z=x$ recovers $\Gamma$ on it
+(\S\ref{ss:restrictions}--\S\ref{ss:cubicgen}). This is applied to the
+quadratic Veronese image of $\Gamma$.
+
+Otherwise a cubic relation $\phi$ cuts out a subspace $S$ of linear forms
+whose points have smaller excess, and the induction hypothesis puts them
+on a curve $Y$. It remains to extend the coordinates from $S$ to all of
+$W$ as sections on $Y$. Differentiating the relations with respect to the
+coefficients of the pencil shows that each new coordinate is a ratio of
+sections already constructed, at the cost of new poles. The essential
+issue is to keep the total pole degree below $d/2$, so that the quadrics
+through $\Gamma$ still vanish on the lifted curve. We achieve this by
+adding the coordinates in the order of a rank flag and paying for the
+poles only once per batch of coordinates
+(\S\ref{ss:rankflag}--\S\ref{ss:batches}).
+
+In \S\ref{ss:induction} we set up the induction and prove the theorem,
+granting Lemma~\ref{lem:cubicgen} for the first case and
+Proposition~\ref{prop:extend} for the second. The rest of the section
+proves these two results.
+
+\subsection{The induction}\label{ss:induction}
+
+\emph{Reduction.} By Theorem~\ref{thm:incidence} with $j=2$ (note
+$s_2=r+\gamma\le2r-2$ and $h_2<d$), it suffices to find a nondegenerate
+geometrically integral curve in the quadratic base locus $X_2$, possibly
+after enlarging the ground field. Such a curve is then unique, contains
+$\Gamma$, and has degree at most $r+\gamma$. If we have enlarged the field,
+it is the unique nondegenerate curve of this kind over an algebraic
+closure of the coefficient field, and therefore descends. (Alternatively,
+the constructibility of the Hilbert scheme brings the existence of the
+curve from the extension back to the algebraic closure.) Any integral
+curve of degree at most $r+\gamma$ through $\Gamma$ lies in $X_2$ by
+B\'ezout, since $2(r+\gamma)<d$, and is nondegenerate, so it is this curve.
+
+We argue by induction on $\gamma$. The branch below that uses the
+induction hypothesis automatically has $1\le c\le\gamma$, so the base case
+$\gamma=0$ is included. Let $W$ be the space of linear evaluations,
+trivialized by a general linear form; all products are spans of
+pointwise products. Two general elements $a,b\in W$ satisfy
+\[
+ \dim(aW+bW)=2r+1 .
+\]
+This is an open condition: after splitting, choose $a$ and $b$ vanishing
+on disjoint sets of $r$ points each; if $au=bv$, then $u$ and $v$ are
+determined up to scalars by their $r$ zeros, and the common value is
+proportional to $ab$. We adjoin the coefficients of $a$ and $b$ to the
+ground field as independent variables and call the resulting field $k_1$.
+The full symmetric action persists over $k_1$.
+
+\emph{Case 1: $W^3=aW^2+bW^2$.} Put $x=b/a$. The first increment satisfies
+$\dim(W^2+xW^2)-\dim W^2\le\dim W^2-\dim W=r+\gamma$, since multiplication
+by $x$ maps $aW$ into $W^2$. The next increment is no larger, and
+$W^4=aW^3+bW^3$. So in the span $\PP^R$ of the quadratic Veronese image,
+$R=2r+\gamma$, the Veronese image of $\Gamma$ has quadratic excess
+\[
+ \eta=\dim W^4-1-2R\le\gamma .
+\]
+There are enough points that linear general position gives $\eta\ge0$.
+We have $R\ge4$ and $R>3\eta$. Moreover $W^6=a^2W^4+b^2W^4$, because $W^6$
+is spanned by $W^2$ times the quartic monomials in $a,b$, each of which
+contains $a^2$ or $b^2$. By openness a general pencil in $W^2$ also
+generates the cubics of the Veronese image. Since
+$7(R+\eta)+2\le14(r+\gamma)+2<2d$, Lemma~\ref{lem:cubicgen} gives a curve of
+degree at most $R+\eta$ through the Veronese image. It lies in the
+Veronese variety, since the quadrics defining that variety vanish at all
+$d>2(R+\eta)$ points. Its preimage has degree at most
+$(R+\eta)/2\le r+\gamma$, and we are done by the reduction.
+
+\emph{Case 2: $W^3\ne aW^2+bW^2$.} Choose over $k_1$ a nonzero
+$\phi\in(W^3)^\vee$ vanishing on $aW^2+bW^2$, and put
+\[
+ S=\{s\in W:\phi(sW^2)=0\},\quad c=\codim_WS,\quad P=SW,\quad
+ \lambda=\dim P-2r-1 .
+\]
+Then $a,b\in S$, $1\le c\le\gamma$ and $0\le\lambda\le\gamma-c$, because the
+pairing $W\times W^2\to k_1$, $(w,q)\mapsto\phi(wq)$, has rank $c$ and its
+right kernel contains $P$.
+
+\begin{lemma}[Differentiation]\label{lem:differ}
+$S^2\cap(aW+bW)=aS+bS$.
+\end{lemma}
+
+\begin{proof}
+Let $au+bv\in S^2$ and take an expression of it as a sum of products of
+elements of $S$. Differentiate with respect to any coefficient of $a$,
+keeping $b$ fixed. Derivatives of elements of $S$ lie in $W$, so all
+terms except the corresponding basis vector times $u$ lie in $P$. Thus
+$Wu\subset P$, whence $\phi(uW^2)=0$ and $u\in S$. Differentiating in $b$
+gives $v\in S$.
+\end{proof}
+
+Put $r_S=r-c$ and $\gamma_S=\dim S^2-(2r_S+1)$. Since the pencil $a,b$ has
+maximal rank on $W$, it has rank $2\dim S-1=2r_S+1$ on $S$, and
+Lemma~\ref{lem:differ} gives $0\le\gamma_S\le\lambda$. The space $S$ still
+defines a symmetric set of distinct points, since it contains $a,b$ with
+pairwise distinct ratios. We have $r_S\ge2$ and $\gamma_S\le r_S-2$. Put
+\begin{equation}\label{eq:rho}
+ \rho=\dim P/(S^2+aW+bW)=\lambda-\gamma_S .
+\end{equation}
+
+The points of $\Gamma$ in the coordinates $S$ form a symmetric set in
+$\PP^{r_S}$ over $k_1$ with excess $\gamma_S\le\lambda\le\gamma-1$, and
+$d\ge7(r_S+\gamma_S)+2$. By the induction hypothesis they lie on a
+nondegenerate integral curve of degree $e\le r_S+\gamma_S$ in
+$\PP^{r_S}$. Let $Y$ be its smooth normalization and $L$ the pullback of
+the hyperplane bundle; we keep writing $S$ for the original coordinate
+space, now a subspace of $H^0(Y,L)$. The second case rests on the
+following extension result, proved in \S\ref{ss:rankflag} and
+\S\ref{ss:batches}. For an effective divisor $G$ we write $\mathbf 1_G$
+for its canonical section.
+
+\begin{proposition}[Extension of coordinates]\label{prop:extend}
+In Case~2, there are an effective divisor $G$ on $Y$ and a linear map
+$W\to H^0(Y,L+G)$ such that, at each point of $\Gamma$, the image of
+$w\in W$ takes the value of $w$ multiplied by $\mathbf 1_G$, and
+\[
+ 2(e+\deg G)<d,\qquad d-\deg G>r .
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse}]
+Case 1 was treated above. In Case 2, let $W\to H^0(Y,L+G)$ be the lift
+of Proposition~\ref{prop:extend}. It is injective: at the
+$d-\deg G>r$ points outside $G$ it gives nonzero multiples of the
+original values, and $\Gamma$ is in linear general position. Every
+quadric through $\Gamma$, evaluated on the lift, gives a section of
+degree $2(e+\deg G)<d$ vanishing at all $d$ points (at the points of $G$
+because the canonical section vanishes there), hence the zero section. After removing the base locus, the lifted
+system maps $Y$ onto a nondegenerate integral curve in the quadratic base
+locus $X_2$ of $\Gamma$. The reduction at the beginning of
+this subsection completes the proof.
+\end{proof}
+
+\subsection{Two restrictions of the multiplier space}\label{ss:restrictions}
+Here $F/k$ is a field extension of degree $d>1$ and dimensions are over
+$k$. Fix $1,x\in T\le F$ with $k(x)=F$, and put
+\[
+ \kappa=\dim T^2-\dim(T+xT).
+\]
+This subsection and the next two prove Lemma~\ref{lem:cubicgen}, which
+settles Case~1. The first restriction makes a pencil generate a product.
+The second one applies a similar argument to the relations required for
+commutativity. We keep track of the exact losses in dimension, because
+they enter the rank conditions \eqref{eq:cheap} below without any slack.
+
+\begin{lemma}[First restriction]\label{lem:first}
+There is a subspace $S\le T$ containing $1,x$ such that, for $P=ST$,
+\[
+ SP=P+xP,\qquad \codim_TS+\dim P-\dim(T+xT)\le\kappa .
+\]
+\end{lemma}
+
+\begin{proof}
+Begin with $S=T$, and update $P=ST$ at every step. If $SP\ne P+xP$, take
+a linear functional $\lambda$ vanishing on $P+xP$ and nonzero on $SP$,
+and define
+\[
+ \Lambda:S\to P^\vee,\qquad \Lambda(s)(w)=\lambda(sw).
+\]
+Its kernel $S_1$ contains $1,x$. For $s_1\in S_1$, $t\in T$ and $s\in S$
+we have $\Lambda(s)(s_1t)=\Lambda(s_1)(st)=0$. Thus
+$\dim P-\dim S_1T\ge\rank\Lambda=\dim S-\dim S_1$. Replace $S$ by $S_1$.
+Since $P$ always contains $T+xT$, the process terminates with the stated
+bound.
+\end{proof}
+
+Fix such $S$ and $P$ from now on, and put
+\[
+ U_i=P+xP+\cdots+x^iP=S^iP,\qquad l=\dim P,\qquad
+ \delta_i=\dim U_{i+1}-\dim U_i ,
+\]
+with $S^0=k$. The equality $U_i=S^iP$ follows by induction, and
+multiplication by $x$ from one successive quotient onto the next shows
+that the $\delta_i$ are nonincreasing.
+
+\begin{lemma}[Second restriction]\label{lem:second}
+Suppose $2(l-\delta_1)<d$. There are a subspace $S'\le S$ containing
+$1,x$ and a free $k[z]$-module $\mathcal M$ of rank $\mu$ with
+\[
+ \delta_1+\codim_SS'\le\mu\le\delta_0 ,
+\]
+generated by a copy of $P$, together with a $k$-linear family of pairwise
+commuting $k[z]$-linear operators $A_s$, $s\in S'$, and a $k$-linear
+evaluation map $\mathrm{ev}:\mathcal M\to F$, such that
+\[
+ A_1=I,\qquad A_x=zI,\qquad A_sP\subseteq P+zP,\qquad
+ \mathrm{ev}|_P=\text{inclusion},\qquad
+ \mathrm{ev}(A_sw)=s\,\mathrm{ev}(w).
+\]
+Moreover, $A_yt=yt$ in the distinguished copy of $P$ for all $y\in S'$
+and $t\in T$.
+\end{lemma}
+
+\begin{proof}
+Start from the free module $M=k[z]\otimes_kP$ and write $M_i$ for its part
+of degree at most $i$. Evaluate $z$ at $x$ and the coefficients via
+$P\subseteq F$, and put
+\[
+ R_i=\ker(M_i\to F),\qquad \dim R_i=(i+1)l-\dim U_i .
+\]
+By Lemma~\ref{lem:first}, the map $w\mapsto sw$ on $P$ lifts to a linear
+map $A_s:P\to M_1$. Choose the lifts linearly in $s\in S$, prescribing
+$A_1w=w$ and $A_xw=zw$ before completing a basis, and extend them
+$k[z]$-linearly to $M$. Then
+\begin{equation}\label{eq:comm}
+ A_sR_i\subseteq R_{i+1},\qquad [A_s,A_t]P\subseteq R_2 .
+\end{equation}
+
+For $1,x\in B\le S$ consider the space of relations
+\begin{equation}\label{eq:HB}
+ H(B)=R_1+zR_1+\sum_{s\in B}A_sR_1+\sum_{s,t\in B}[A_s,A_t]P\ \subseteq R_2 .
+\end{equation}
+During the second restriction only $B$ changes; the lifts and $P$ stay
+fixed. The sum $R_1+zR_1$ is direct, by comparing leading coefficients,
+since $R_1$ contains no nonzero constant vector. Thus
+\[
+ \dim R_2-2\dim R_1=\delta_0-\delta_1 .
+\]
+
+Begin with $B=S$ and write $H=H(B)$. If $\sum_{s\in B}A_sH$ is not
+contained in $H+zH$, take a linear functional $\lambda$ on $M_3$ vanishing
+on $H+zH$ and nonzero on that space, and define
+\[
+ \Lambda:B\to H^\vee,\qquad \Lambda(t)(w)=\lambda(A_tw).
+\]
+Its kernel $B_1$ contains $1,x$. We claim that
+\[
+ H(B_1)\subseteq\bigcap_{t\in B}\ker\Lambda(t).
+\]
+For $R_1+zR_1$ this follows from \eqref{eq:HB}. For $s\in B_1$ we can
+commute $A_t$ past $A_s$ on $R_1$ under $\lambda$, since
+$[A_t,A_s]R_1\subseteq H+zH$; the resulting $\lambda(A_sA_tR_1)$ vanishes by
+the definition of $B_1$. For the commutator terms take $s,u\in B_1$ and
+$t\in B$. We have $[A_i,A_j]A_hP\subseteq H+zH$ for all $i,j,h\in B$, by
+$A_hP\subseteq P+zP$. Apply the Jacobi identity
+\[
+ [A_t,[A_s,A_u]]+[A_s,[A_u,A_t]]+[A_u,[A_t,A_s]]=0
+\]
+to $P$ and then apply $\lambda$. All three terms in which the single
+operator acts first vanish by the preceding inclusion. The two terms with
+$A_s$ or $A_u$ on the left vanish by the definition of $B_1$. This leaves
+$\lambda(A_t[A_s,A_u]P)=0$, which proves the claim.
+
+It follows that $\dim H(B)-\dim H(B_1)\ge\rank\Lambda=\dim B-\dim B_1$.
+Iterate with $B_1$ in place of $B$. At termination $S'=B$ and $H=H(S')$
+satisfy
+\[
+ A_sH\subseteq H+zH\quad(s\in S'),\qquad \codim_SS'+\dim H\le\dim R_2 .
+\]
+Thus $J=k[z]H$ is invariant under the remaining operators. They commute on
+$M/J$ by \eqref{eq:HB}, and evaluation factors through this quotient.
+
+Write $u=\rank_{k[z]}J$. A basis of $R_1$ is independent over $k[z]$, by
+leading coefficients, and its $k[z]$-span contains $R_1+zR_1$. Hence
+\[
+ l-\delta_0\le u\le\dim H-\dim R_1\le l-\delta_1-\codim_SS' .
+\]
+In a basis of $P$ take a nonzero $u$-rowed minor $f(z)$ of a generating
+matrix for $J$ with columns in $H$, using $f=1$ if $u=0$. This minor kills
+all torsion in $M/J$: a representative of a torsion class lies in the
+rational span of the selected columns, and Cramer's rule clears the
+coefficients with denominator $f$. We have $\deg f\le2u<d$, hence
+$f(x)\ne0$, so evaluation vanishes on the torsion. Dividing out the
+torsion gives a free module of rank $\mu=l-u$ on which the operators are
+well defined. The copy of $P$ still injects, since evaluation on it is
+the original inclusion. Finally, for $y\in S'$ and $t\in T$ we have
+$yt\in ST=P$, and $A_yt-yt$ belongs to $R_1\subseteq J$ before passage
+to the torsion-free quotient; hence $A_yt=yt$ in the quotient.
+\end{proof}
+
+\subsection{Localizing at evaluation}\label{ss:localize}
+The commuting operators of Lemma~\ref{lem:second} generate a finite
+algebra over $k[z]$. When the ranks are small, the component of its
+spectrum through the evaluation point is a geometrically integral curve,
+and its coordinate functions recover the linear forms of $\Gamma$.
+
+\begin{proposition}[Localizing at evaluation]\label{prop:localize}
+Let $\Gamma\subset\PP^r$, $r\ge2$, be symmetric over $k$ with residue field
+$F$ and linear evaluation space $W$. Let $a,b\in W$ satisfy
+$\dim(aW+bW)=2r+1$, and put $T=W/a$ and $x=b/a$. Let $S\le T$ contain
+$1,x$ with $SP=P+xP$ for $P=ST$, and write $l=\dim P=2r+1+\lambda$. Suppose
+$2(l-\delta_1)<d$, and let $S'$, $\mathcal M$ and $\mu$ be as in
+Lemma~\ref{lem:second}. Put $p=\codim_TS'$ and $s=r+1-p$, and assume
+\begin{equation}\label{eq:cheap}
+ 2p+\lambda<r,\qquad \mu\le r+\lambda<2(s-1),\qquad
+ 2(r+p+\lambda)<d .
+\end{equation}
+Then there is a geometrically integral curve $D\subset\PP^r$, defined over
+$k$, containing $\Gamma$, of degree $e\le r+p+\lambda$. In particular
+$2e<d$, so every quadric through $\Gamma$ contains $D$.
+\end{proposition}
+
+\begin{proof}
+We have $k(x)=F$, since the stabilizer of a point is maximal in $S_d$.
+Note first that $A_yt=yt\in P$ for $y\in S'$ and $t\in T$, by the last
+assertion of Lemma~\ref{lem:second}.
+
+Let $\mathcal A=k[z][A_y:y\in S']\subset\operatorname{End}_{k[z]}\mathcal M$.
+This commutative algebra is finite and torsion free over $k[z]$.
+Evaluating $A_y\mapsto y$ and $z\mapsto x$ gives a surjection onto $F$;
+indeed every relation can be tested on $\mathbf 1\in P$ and then
+evaluated. Let $I_0$ be its kernel. The map
+$\mathrm{ev}:\mathcal M\to F$ is $\mathcal A$-linear for this action.
+
+For a minimal prime $Q_0\subseteq I_0$ put
+$K_{Q_0}=\operatorname{Frac}(\mathcal A/Q_0)$. It contains
+$k(z)$, since nonzero polynomials in $z$ are nonzerodivisors and a
+minimal prime contains none. Put $\varrho=[K_{Q_0}:k(z)]$. Every
+such field occurs as a composition factor of $\mathcal M\otimes k(z)$,
+because the action is faithful; in particular $\varrho\le\mu$. Write $f_y$
+for the image of $A_y$. On the normal projective model of
+$K_{Q_0}$ all $f_y$ lie in the space of functions with poles
+bounded by $(z)_\infty$. At finite places this follows by integrality. At
+infinity, the lattice over $k[1/z]_{(1/z)}$ generated by $P$ in the
+generic fibre is full and stable under $A_y/z$, and the characteristic
+polynomial on this lattice proves integrality of $f_y/z$.
+
+Let $E$ be the exact constant field of $K_{Q_0}$. A point over
+$I_0$ on the normalization has residue field containing $E$ and
+$F$, and takes $f_y$ to $y$. Here $[E:k]\le\varrho<d$, so $F$ and $E$ are
+linearly disjoint: the image of the absolute Galois group of $E$ in $S_d$
+has index at most $[E:k]$, whereas an intransitive subgroup preserves a
+nonempty proper subset and has index at least $d$. Thus $x$ still has
+degree $d$ over $E$. Evaluation now gives
+\[
+ s\le\dim_EH^0((z)_\infty)\le1+\varrho/[E:k] .
+\]
+It follows from \eqref{eq:cheap} that $\varrho\ge s-1$ and $E=k$.
+
+Hence there is just one minimal prime under $I_0$, and the
+corresponding generic module has length one. More explicitly, the
+localization of $\mathcal M_{I_0}$ obtained by inverting the
+nonzero polynomials in $z$ is the simple module $K_{Q_0}$. Its
+algebra acts faithfully, since localization preserves faithfulness for
+this finite module. Thus $\mathcal A_{I_0}$ embeds in
+$K_{Q_0}$ and is the local ring of the corresponding reduced
+component, and $\mathcal M_{I_0}$ is torsion free of rank one
+over it.
+
+The projective model given by the $s$ functions $f_y$, including $1$ and
+$z$, has degree $\varrho$, since these functions generate
+$K_{Q_0}$ and the pole divisor is exact. It is geometrically
+integral, and its arithmetic genus is at most $\varrho-(s-1)$ by
+Lemma~\ref{lem:castelnuovo} and $\varrho<2(s-1)$. Its $d$ conjugate marked
+points are distinct because of $z$, so all of them are smooth. On the
+affine chart with first coordinate $1$ its ring is $k[f_y]$, which is
+exactly $\mathcal A/Q_0$. In particular $\mathcal A_{I_0}$
+is a discrete valuation ring, and the rank one module over it is free.
+It is generated by $\mathbf 1$, since the evaluation of $\mathbf 1$ is $1$
+and hence its residue is nonzero.
+
+\emph{Recovering coordinates.} Identify this generator with $1$ in
+$K_{Q_0}$. Then all of $T\subset P$ lifts to functions regular at
+the marked point, with the prescribed values. The lifted spaces
+$\widetilde S'\subseteq\widetilde T$ have dimensions $s$ and $r+1$, and
+$\dim\widetilde S'\widetilde T\le l$, since their products come from $P$.
+Let $e$ be the minimal pole degree of $\widetilde T$.
+If $p=0$, then $S'=T$, so the model just constructed already uses the
+full coordinate series and $e=\varrho\le\mu\le r+\lambda$.
+If $p>0$, apply Lemma~\ref{lem:mix} with $U=\widetilde S'$,
+$V=\widetilde T$ after extension to an algebraic closure of $k$.
+Geometric integrality preserves generation of the function field, and
+scalar extension preserves the product dimensions and the pole degree.
+Since $s\le r$ and $l-s=r+p+\lambda<s+r-1$ by \eqref{eq:cheap}, we get
+$e\le l-s=r+p+\lambda$.
+The image of $K_{Q_0}$ under $\widetilde T$ is a geometrically
+integral curve $D$ of degree $e$, defined over $k$ and passing through the
+marked points. Finally $2e<d$ by \eqref{eq:cheap}, and B\'ezout shows that
+every quadric through $\Gamma$ contains $D$.
+\end{proof}
+
+\subsection{When the pencil generates the cubics}\label{ss:cubicgen}
+We first treat the case in which a general pencil of linear forms
+generates all cubic evaluations from the quadratic ones. Here the
+restrictions of \S\ref{ss:restrictions} are cheap, and
+Proposition~\ref{prop:localize} applies with fewer points than in the
+general case.
+
+\begin{lemma}[Cubic generation]\label{lem:cubicgen}
+Let $\Gamma'\subset\PP^R$ be a symmetric set of $d$ points with linear
+evaluation space $V$, $\dim V=R+1$ and $\dim V^2=2R+1+\eta$. Assume
+$0\le\eta$, $R>3\eta$, $R\ge4$, and that two general elements $a,b\in V$
+satisfy $V^3=aV^2+bV^2$. If
+\begin{equation}\label{eq:twod}
+ 2d>7(R+\eta)+2,
+\end{equation}
+then there is a geometrically integral curve of degree at most $R+\eta$
+through $\Gamma'$.
+\end{lemma}
+
+\begin{proof}
+Put $T=V/a$, $x=b/a$, $P=T^2$ and $l=2R+1+\eta$. By \eqref{eq:twod} we
+have $d>2R+1$. Choose the pair also to satisfy $\dim(aV+bV)=2R+1$, by
+the disjoint-zero-set argument in \S\ref{ss:induction}. In particular
+$x\notin k$, and $k(x)=F$ by the maximality of a point stabilizer in
+$S_d$. Then $TP=P+xP$, so
+Lemma~\ref{lem:first} holds with $S=T$ and no restriction. Let
+$\delta_0,\delta_1$ be the two rank increments from $T^2$ to $T^3$ and
+from $T^3$ to $T^4$. Multiplication by $x$ maps successive quotients onto
+each other, so $\delta_1\le\delta_0$, and
+\[
+ \delta_0\le R+\eta,\qquad \delta_1\ge\min(R,\,d-3R-1-2\eta).
+\]
+The first bound holds since $T\subset P\cap x^{-1}P$. For the second, if
+$U_2\ne F$ the product bound \eqref{eq:cd} gives $\delta_1\ge R$; otherwise
+$\delta_1=d-l-\delta_0$ and $l+\delta_0\le3R+1+2\eta$. By \eqref{eq:twod},
+\[
+ 2(l-\delta_1)<d,\qquad
+ 2(\delta_0-\delta_1)+\eta\le\max\big(3\eta,\,8R+7\eta+2-2d\big)<R .
+\]
+When the second lower bound for $\delta_1$ is the relevant one, the first
+inequality only needs $3d>10R+4+6\eta$, which follows from \eqref{eq:twod}
+and $R\ge4$.
+
+Lemma~\ref{lem:second} now gives $1,x\in S'\subset T$ with
+$p=\codim_TS'\le\delta_0-\delta_1$ and a free module of rank
+$\mu\le\delta_0$. Hence
+\[
+ 2p+\eta<R,\qquad \mu\le R+\eta<2(R-p),\qquad 2(R+p+\eta)<d .
+\]
+These are the conditions \eqref{eq:cheap} with $(r,\lambda)$ replaced by
+$(R,\eta)$. By Proposition~\ref{prop:localize} there is a geometrically
+integral curve through $\Gamma'$ of degree at most $R+p+\eta$, contained
+in every quadric through $\Gamma'$. Moreover $\eta\le\lf{(R-1)/3}\le R-2$,
+since $0\le\eta$, $R>3\eta$ and $R\ge4$. Since $h_{\Gamma'}(2)=2R+1+\eta<d$ and
+$\eta\le R-2$, Theorem~\ref{thm:incidence} with $j=2$ gives the sharper
+degree bound $R+\eta$.
+\end{proof}
+
+\subsection{A rank flag}\label{ss:rankflag}
+This subsection and the next prove Proposition~\ref{prop:extend}.
+The next lemma orders the coordinates outside $S$. At each step we add the
+coordinate whose symmetric matrix, defined by $\phi$, has the smallest
+rank modulo the coordinates already added. Differentiating the pencil
+then forces every coordinate that appears in a relation to lie in the
+span of what we already have.
+
+\begin{lemma}[Rank flag]\label{lem:flag}
+Over an algebraic closure of $k_1$ there is a flag
+\[
+ S=U_0\subset U_1\subset\cdots\subset U_c=W,\qquad U_i=U_{i-1}+\langle y_i\rangle,
+\]
+such that
+\begin{equation}\label{eq:flag}
+ D_i=\{s\in S:\ sy_i\in SU_{i-1}\}\quad\text{satisfies}\quad
+ \dim D_i\ge r_S-1-\rho\ge1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $T=W/S$. The trilinear form $\phi(uvw)$ descends to a symmetric
+trilinear form on $T$. Define
+\[
+ C_v(\bar u,\bar w)=\phi(vuw),\qquad T\hookrightarrow\Sym^2T^\vee ;
+\]
+the map is injective by the definition of $S$. Having constructed
+$U_{i-1}$, choose $y=y_i$ outside $U_{i-1}$ such that $C_y$ has minimal
+rank. If another vector $u$ satisfies $\ker C_y\subseteq\ker C_u$, then
+\begin{equation}\label{eq:kerincl}
+ u\in U_{i-1}+\langle y\rangle .
+\end{equation}
+Indeed both forms descend to $T/\ker C_y$, where $C_y$ is nondegenerate.
+This quotient has positive dimension, so $\det(C_u-zC_y)$ has a root $z$
+in the algebraic closure. The corresponding $u-zy$ has strictly smaller
+rank and must therefore lie in $U_{i-1}$.
+
+Let $s\in S$ and suppose
+\begin{equation}\label{eq:sy}
+ sy=au+bw+Q,\qquad Q\in S^2 .
+\end{equation}
+Then $u$ and $w$ both satisfy \eqref{eq:kerincl}. To see this,
+differentiate with respect to the coefficients of $a$ in the direction of
+any basis vector $h\in W$. We get
+\[
+ (\partial_hs)y-hu\in P .
+\]
+Here $s\,\partial_hy\in P$, and writing $Q$ as a sum of products also gives
+$\partial_hQ\in P$. The algebra of the points and the original basis of
+$W$ are fixed; the derivatives act only on the parameters. In
+characteristic zero a derivation extends uniquely to algebraic
+extensions, so the choice of a minimal rank $y$ over the algebraic
+closure is allowed. Multiplying by any $z\in W$ and applying $\phi$ gives
+\[
+ C_y(\overline{\partial_hs},\bar z)=C_u(\bar h,\bar z).
+\]
+Since this holds for all $h$, we get $\ker C_y\subseteq\ker C_u$.
+Differentiating with respect to $b$ gives the same conclusion for $w$.
+
+By \eqref{eq:rho}, the $s\in S$ for which \eqref{eq:sy} is solvable form
+a subspace of codimension at most $\rho$. On this subspace,
+$sy\bmod SU_{i-1}$ lies in the span of $ay$ and $by$ by \eqref{eq:kerincl},
+so the kernel loses at most two more dimensions. This proves
+\eqref{eq:flag}, and finally $r_S-1-\rho\ge r-1-\gamma\ge1$.
+\end{proof}
+
+\subsection{Batches}\label{ss:batches}
+Let $Y$, $L$ and $e\le r_S+\gamma_S$ be as in
+Proposition~\ref{prop:extend}. Since $B_{r_S}(e)=e-r_S<d$,
+Lemma~\ref{lem:castelnuovo} shows that every mark is smooth on this
+curve. Trivialize $L$ at the unique preimage of each mark so that
+evaluations are preserved.
+
+Put
+\[
+ \kappa_i=\dim(SU_i/SU_{i-1})=\dim S-\dim D_i,\qquad
+ 0\le\kappa_i\le\rho+2\le r_S,\qquad
+ \sum_{i=1}^c\kappa_i=2c+\rho .
+\]
+We group consecutive steps of the flag into \emph{batches}: each batch is
+as long as possible subject to its total $\sum\kappa_i$ being at most
+$r_S$. Any two adjacent batches have total larger than $r_S$, so the
+number of batches is $m\le1+2(2c+\rho)/r_S$. Let $t_1,\ldots,t_m$ be the
+totals of the batches. The point of batching is that within a batch the
+new poles are paid for only once. Put
+\begin{equation}\label{eq:bstar}
+ b_*=e+\sum_{\ell=1}^m(\gamma_S+t_\ell)\ \le\ r+c+\lambda+m\gamma_S
+ \ \le\ r+\gamma+\gamma_S+2(2c+\rho)\ \le\ r+5\gamma ,
+\end{equation}
+using $e\le r_S+\gamma_S$, $\sum t_\ell=2c+\rho$, $\gamma_S\le r_S$ and
+$\gamma_S+\rho=\lambda\le\gamma-c$. If $d>7(r+\gamma)+1$, then
+\begin{equation}\label{eq:bstarpoints}
+ d>2b_*,\qquad d>b_*+2e ;
+\end{equation}
+the first uses $\gamma\le r-2$, the second also $e\le r+\gamma$.
+
+We now process the batches in order. Let $A\subset A'$ be the spaces
+$U_i$ before and after a batch, so that $\dim SA'/SA=t_\ell$, and suppose
+we already have a linear lift
+\[
+ A\longrightarrow H^0(Y,L+G)
+\]
+which at each point of $\Gamma$ takes the original value multiplied by the
+canonical section $\mathbf 1_G$ of an effective divisor $G$. Initially
+$A=S$ and $G=0$. Let $b=\deg G$; by induction on the batches,
+$e+b+\gamma_S+t_\ell\le b_*$.
+
+\begin{lemma}[One batch]\label{lem:batch}
+The lift extends linearly to $A'\to H^0(Y,L+G+R_*)$, with the same
+compatibility with evaluations, for an effective divisor $R_*$ of degree
+at most $\gamma_S+t_\ell$.
+\end{lemma}
+
+\begin{proof}
+For $y\in A'$ consider the space of denominators
+\[
+ \mathcal D(y)=\{f\in S:\ fy\in SA\},\qquad \dim\mathcal D(y)\ge r_S+1-t_\ell\ge1 .
+\]
+For $0\ne f\in\mathcal D(y)$, lift a representation $fy=\sum s_iu_i$ with
+$s_i\in S$ and $u_i\in A$ to a section $N_f\in H^0(Y,2L+G)$. Any two choices
+satisfy $f'N_f-fN_{f'}=0$, since this section vanishes at the $d$ points
+and $3e+b<d$; this also covers two representations with the same
+denominator. Hence $N_f/f$ is a rational section $F_y$ of $L+G$,
+independent of the choices. For $y\in A$ it is the given lift.
+
+For each $y$ define an effective divisor $R_y$ as follows. At a point not
+over $\Gamma$, take the pole order of $F_y$, or zero if $F_y$ is regular.
+At a marked point $P$ take
+\[
+ \max\big(0,\,1-\operatorname{ord}_P(F_y-y(P)\mathbf 1_G)\big),
+\]
+where $y(P)$ is extended as a constant in a fixed local frame of $L$. Then
+for every $R\ge R_y$ the section $F_y\mathbf 1_R$ is regular and takes the
+prescribed values $y(P)\mathbf 1_{G+R}$ at the marked points. Using at each
+point the denominator of smallest vanishing order, $R_y$ is at most the
+common zero divisor of $\mathcal D(y)$; at marked points this holds
+because $N_f-fy(P)\mathbf 1_G$ vanishes there. Hence
+\begin{equation}\label{eq:Rdeg}
+ \deg R_y\le e-\dim\mathcal D(y)+1\le e-r_S+t_\ell\le\gamma_S+t_\ell,
+ \qquad \deg R_y\le e .
+\end{equation}
+
+These lifts are linear in $y\in A'$. To compare $y$, $y'$ and $y+y'$, let
+$R$ be the pointwise maximum of the three divisors. Then
+\[
+ e+b+\deg R\le e+b+\gamma_S+t_\ell+2e<d .
+\]
+The relevant difference of lifts, multiplied by $\mathbf 1_R$, vanishes at
+all points of $\Gamma$, hence is zero. Homogeneity follows in the same way.
+Thus the $R_y$ have a least common upper bound $R_*$, the pointwise
+maximum of the divisors of a basis. This bound is attained by a general
+linear combination at every point of its support, because at each point
+keeping the maximal pole order, or the leading term of the error at a
+marked point, only requires avoiding a proper linear subspace. Hence
+$\deg R_*\le\gamma_S+t_\ell$ by \eqref{eq:Rdeg}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:extend}]
+Apply Lemma~\ref{lem:batch} batch by batch, replacing $G$ by $G+R_*$ each
+time. The inequality $e+b+\gamma_S+t_\ell\le b_*$ is preserved, by the
+definition of $b_*$. After the last batch we obtain a linear lift
+$W\to H^0(Y,L+G)$ with $e+\deg G\le b_*$. By \eqref{eq:bstarpoints},
+$2(e+\deg G)\le2b_*<d$ and $d-\deg G>b_*+e\ge r$; the last inequality
+holds because $b_*\ge e+2c+\rho\ge r_S+2c\ge r$.
+\end{proof}
+
+\section{Large degree: proof of Theorem~\ref{thmA}}\label{sec:A}
+
+Throughout this section $r\ge4$ and $d\ge36r+2$. The proof has two
+stages. First, the genus hypothesis at the last index $\beta=r$ puts
+$\Gamma$ on some curve $Y$ of degree at most $3r-2$
+(Lemma~\ref{lem:twobranches}). This step only looks at the quadratic and
+quartic values of the Hilbert function, and the curve it produces is
+usually too large. Second, we show that the degree of $Y$ is at most the
+increment $s_j\le r+\alpha-1$ at the first drop $j$ of the Hilbert
+function.
+
+The essential issue is the second stage when $j$ is large. If
+$j\deg Y<d$, every form of degree $j$ through $\Gamma$ contains $Y$ by
+B\'ezout, and the incidence theorem compares the Hilbert functions of $Y$
+and $\Gamma$ directly. If $j\deg Y\ge d$, forms of degree $j$ no longer
+see $Y$. We then realize the linear relations among the degree $j$
+evaluations of $\Gamma$ as residues of differentials on the normalization
+of $Y$, and bound the degree of $Y$ by a product estimate for these
+differentials (Proposition~\ref{prop:residue}).
+
+\subsection{Proof of Theorem~\ref{thmA}}
+We first deduce the theorem from Lemma~\ref{lem:twobranches} and
+Proposition~\ref{prop:residue}, which are proved in the rest of the
+section.
+
+Let $Y$ be the curve of Lemma~\ref{lem:twobranches}, of degree
+$e\le3r-2$. Let $j$ and $s=s_j$ be the first drop of
+Lemma~\ref{lem:firstdrop}, so that $s\le r+\alpha-1$.
+
+\emph{Case $je<d$.} A form of degree $j$ through $\Gamma$ that does not
+contain $Y$ meets $Y$ in at most $je<d$ points. Hence $Y\subset X_j$.
+Since $Y$ contains $\Gamma$, it is nondegenerate, and
+Theorem~\ref{thm:incidence} applies: by Lemma~\ref{lem:firstdrop},
+$h_j<d$, $s\le2r-1$, and $s\le2r-2$ if $j=2$. It gives $e\le s$.
+
+\emph{Case $je\ge d$.} Since $12e\le36r-24<d$, we have $j\ge13$. Put
+$B_r(e)=\sum_{i\ge1}(e-1-i(r-1))_+$, Castelnuovo's bound for curves of
+degree $e$ in $\PP^r$. For $e\le3r-2$ only the first two terms can be
+positive, and $B_r(e)\le e$. Therefore
+\[
+ 6B_r(e)\le12e\le(j-1)e,\qquad 2B_r(e)\le2e<d .
+\]
+The data of the first drop satisfy \eqref{eq:dropdata} by
+Lemma~\ref{lem:firstdrop}, and $Y$ is defined over the field of
+$\Gamma$. Proposition~\ref{prop:residue} gives $e\le s$.
+
+In both cases $e\le s\le r+\alpha-1\le2r-1$ and $d\ge3e+2$, so
+Theorem~\ref{thm:lifting} shows that $C$ lies on an integral surface of
+degree $e\le r+\alpha-1$. \qed
+
+\medskip
+Thus the incidence theorem handles every first drop with $j\le12$, and
+the residue criterion is needed only from $j=13$ on.
+
+\begin{remark}
+The proof uses the hypothesis $p_a(C)>\pi_\beta$ at two indices: at
+$\beta=\alpha$ through the first drop, and at the last index $\beta=r$ in
+Lemma~\ref{lem:twobranches}, whose argument is built on the weights of
+$\pi_r$. For $d\ge4r+1$ the inequality at the last index follows from the
+one at $\alpha$ (Proposition~\ref{prop:compare}), so in the range of
+Theorem~\ref{thmA} the two formulations coincide. The original curve
+need not be linearly normal.
+\end{remark}
+
+\subsection{A first curve through the points}
+The genus hypothesis at the last index says that the deficits
+$v_i=d-h_i$ add up to more than $\pi_r=\sum_iw_i$. If $h_\Gamma(2)$ is at
+most $3r-1$, the quadratic inverse theorem applies to $\Gamma$ directly.
+If $h_\Gamma(2)$ is larger, the early deficits are small, and the later
+ones can only make up the difference if $h_\Gamma(4)$ is small; then the
+inverse theorem applies to the quadratic Veronese image of $\Gamma$.
+
+\begin{lemma}[Two branches]\label{lem:twobranches}
+Let $r\ge4$, $d\ge36r+2$ and $p_a(C)>\pi_r(d,n)$. Then there is a
+geometrically integral curve $Y$ through the general hyperplane section
+$\Gamma$, defined over the field of definition of $\Gamma$, of degree
+$e\le3r-2$.
+\end{lemma}
+
+\begin{proof}
+Put $R=f_2=h_2-1$. By Lemma~\ref{lem:genineq}, $R\ge2r$. Recall from
+Lemma~\ref{lem:weights}(c) that $\pi_r=\sum_{i\ge1}w_i$ with
+\[
+ w_1=N-r,\qquad w_i\ge\big(N-((2i-1)r-1)\big)_+\quad(i\ge2).
+\]
+
+\emph{First branch: $R\le3r-2$.} Then $0\le R-2r\le r-2$, and
+$d\ge7(R-r)+2$. Theorem~\ref{thm:inverse} with $\gamma=R-2r$ gives a
+geometrically integral curve $Y$ through $\Gamma$ of degree
+$e\le R-r\le2r-2$.
+
+\emph{Second branch: $R\ge3r-1$.} Put $u=\lf{r/7}$. We claim
+\begin{equation}\label{eq:f4}
+ f_4<8r+u .
+\end{equation}
+Suppose not. For $b=0,1,2,3$ put $F_b=0,\,r,\,3r-1,\,4r-1$; these are lower
+bounds for $f_b$ by \eqref{eq:genineq}. For $a\ge0$ and $4a+b>0$,
+\eqref{eq:genineq} then gives
+\[
+ v_{4a+b}\le\big(N-a(8r+u)-F_b\big)_+ .
+\]
+We compare these upper bounds with the lower bounds for the weights, in
+groups of four consecutive indices. Among the first three terms, the
+deficits exceed $w_1,w_2,w_3$ by at most $r$ in total. For the three
+complete groups $a=1,2,3$ the brackets above are nonnegative.
+Subtracting the upper bounds from the lower bounds for $w_{4a+b}$, in the
+order $b=0,1,2,3$, leaves
+\[
+ r+1+au,\qquad 1+au,\qquad au,\qquad au-r .
+\]
+The three groups together save $6+24u\ge r$, which pays for the excess
+of the first three terms. For any $a\ge4$, if the last bracket is still
+nonnegative then the same four differences have a positive sum. If the
+last bracket is negative, the fourth deficit of the group vanishes, and
+each of the first three satisfies $v_i\le w_i$, because the
+corresponding untruncated difference is nonnegative. Thus
+$p_a(C)\le\sum v_i\le\pi_r$, a contradiction. This proves \eqref{eq:f4}.
+
+Hence $f_4<N$, and in the span $\PP^R$ of the quadratic Veronese image of
+$\Gamma$ the quadratic excess is
+\[
+ 0\le\gamma'=f_4-2R\le2r+u+1\le R-2,\qquad R+\gamma'\le5r+u ;
+\]
+the last comparison of $\gamma'$ with $R-2$ uses $u\le r-4$. Since
+$d\ge7(R+\gamma')+2$, Theorem~\ref{thm:inverse} gives a geometrically
+integral curve of degree at most $5r+u$ through the Veronese image. There
+are more than twice as many points as this degree, so the whole curve lies
+in the Veronese variety. Its preimage is a geometrically integral curve
+$Y$ through $\Gamma$ of degree $e\le(5r+u)/2\le3r-2$.
+
+In both branches $Y$ is defined over the field of $\Gamma$, by the
+uniqueness in Theorem~\ref{thm:inverse}.
+\end{proof}
+
+\subsection{A common support for the missing functionals}
+Let $D$ be a curve through $\Gamma$. A linear relation among the degree
+$j$ evaluations on $\Gamma$ gives a linear functional on the sections of
+$jL$ on the normalization of $D$ that vanishes on all forms of degree
+$j$. The next lemma shows that, when the coordinate series is not too far
+from complete, all such functionals depend only on the local behaviour of
+a section along one short divisor. It is used in the residue criterion
+below and again in Lemma~\ref{lem:terminal}.
+
+\begin{lemma}[Common support]\label{lem:support}
+Let $D\subset\PP^r$ be an integral curve of degree $e$ over an
+algebraically closed field, with smooth normalization $\widetilde D$ of
+genus $g_D$. Let $L$ be the pullback of the hyperplane bundle,
+$U_i=H^0(\widetilde D,iL)$, and $V_i\subseteq U_i$ the image of the forms
+of degree $i$. Fix $j\ge2$, put $a=\lf{j/2}$ and $a'=j-a$, let $B\ge g_D$
+be an integer and $c=B-g_D$. Assume
+\[
+ h_D(i)\ge ie+1-B\quad(i=a,a',j),\qquad ae>2B,\qquad je-6c>2g_D-2 .
+\]
+Then there is an effective divisor $Z$ on $\widetilde D$ of degree at most
+$2c$ with $U_j(-Z)\subseteq V_j$. It is determined by $D$ and its
+coordinate series. In particular, if $D$ and a transitive orbit
+$\Gamma\subset D$ of more than $2c$ smooth points are defined over a
+subfield, then $Z$ is disjoint from $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Since $ae>2B\ge2g_D$, Riemann--Roch gives $\dim U_i=ie+1-g_D$, and
+therefore $\codim_{U_i}V_i\le c$ for $i=a,a',j$. Say that a functional
+$\phi$ on $U_j$ is \emph{supported} on an effective divisor $Z'$ if it
+vanishes on $U_j(-Z')$.
+
+\emph{Each functional has a short support.} Let $0\ne\phi\in U_j^\vee$
+vanish on $V_j$. The multiplication pairing $(u,v)\mapsto\phi(uv)$ on
+$U_a\times U_{a'}$ has rank at most $2c$, since it vanishes on
+$V_a\times V_{a'}$. By Serre duality the class of $\phi$ in
+$H^1(\omega_{\widetilde D}-jL)$ defines an extension
+\[
+ 0\to\omega_{\widetilde D}-a'L\to\mathcal E\to aL\to0,
+\]
+whose boundary map is the pairing above. Hence
+$h^0(\mathcal E)\ge ae+1-g_D-2c\ge g_D+2$. Saturate a nonzero section to a
+line subbundle $M$. If the quotient had a nonzero section, then so would
+$\omega_{\widetilde D}-M$, because the determinant is
+$\omega_{\widetilde D}-(a'-a)L$. Clifford's theorem would then give
+\[
+ h^0(\mathcal E)\le h^0(M)+h^0(\omega_{\widetilde D}-M)\le g_D+1,
+\]
+a contradiction. So all sections come from $M$, which maps nontrivially to
+$aL$, since the left-hand bundle has negative degree. Write
+$M=aL-Z_\phi$ with $Z_\phi$ effective. It is nonspecial since
+$h^0(M)>g_D$, and Riemann--Roch gives $\deg Z_\phi\le2c$. The extension
+splits after pullback to $M$, which by duality says that $\phi$ is
+supported on $Z_\phi$.
+
+\emph{A common divisor.} By the hypothesis on $je$, every effective
+divisor of degree at most $6c$ imposes independent conditions on $U_j$.
+If $\phi$ is supported on two divisors $Z_1,Z_2$ of degree at most $2c$,
+it is a functional on the sections of $jL$ along $\max(Z_1,Z_2)$ that
+kills the sections vanishing along $Z_1$ and those vanishing along $Z_2$;
+locally these two ideals generate the ideal of $\min(Z_1,Z_2)$, so $\phi$
+is supported on $\min(Z_1,Z_2)$. Hence each $\phi$ has a unique shortest
+support, of degree at most $2c$. For two functionals $\phi,\psi$ and all
+but finitely many $t$, the shortest support of $\phi+t\psi$ is
+$\max(Z_\phi,Z_\psi)$: at each point the highest local coefficient of
+$\phi$ or $\psi$ survives, and the comparison takes place on a divisor of
+degree at most $6c$. Let $Z$ be the shortest support of a general
+functional vanishing on $V_j$, and $Z=0$ if there is none. Every such
+functional is supported on $Z$, so $U_j(-Z)\subseteq V_j$, and $Z$ is
+determined by $V_j$. In the situation of the last assertion $Z$ is
+invariant under the Galois group, so a point of $\Gamma$ in $Z$ would put
+all of $\Gamma$ in $Z$, contrary to $\deg Z\le2c<|\Gamma|$.
+\end{proof}
+
+\subsection{A product bound for a second linear series}
+The residue argument ends with a product estimate on a curve. We state it
+separately.
+
+\begin{lemma}[Second series]\label{lem:secondseries}
+Let $Y\subset\PP^r$ be a nondegenerate integral curve of degree $e$, with
+smooth normalization $\widetilde Y$. Let $W\subset H^0(\widetilde Y,H)$ be
+its coordinate space, $\dim W=r+1$, and let $V$ be a space of sections of
+some line bundle on $\widetilde Y$, of dimension $b\ge2$. Let
+$r\le s\le2r-1$, and assume
+\[
+ \dim WV\le b+s,\qquad b\ge s-r+2,\qquad
+ b\ge r+2\ \text{ if }\ s=2r-1 .
+\]
+Then $e\le s$.
+\end{lemma}
+
+\begin{proof}
+Suppose $e>s$. Take a general hyperplane section $\Delta$ of $Y$ and read
+both spaces at its $e$ points on $\widetilde Y$. There $W$ has rank $r$.
+Let $m$ be the rank of $V$ on $\Delta$. Then $m\ge\min(b,r)$, because any
+$r$ points of the section are general points of $\widetilde Y$: $r$
+independent points determine the hyperplane, and a general section
+offers only finitely many choices.
+
+If $b\ge r+2$, then even $m\ge r+1$. First, $V$ is birational onto its
+image. Otherwise $W$ spans a space of dimension at least two over the
+function field of the image of $V$, and Lemma~\ref{lem:filtration} gives
+$\dim WV\ge r+1+2(b-1)>b+s$. On the birational image of $V$, the span of
+$r$ general points contains no further point of the curve: take a
+general hyperplane section of the image through these points; an extra
+point would violate its linear general position. Here $r\le b-2$, and
+both maps are isomorphisms on a common open set.
+
+By the full symmetry of the section (Lemma~\ref{lem:uniform}), both spaces
+have independent evaluations on $\Delta$ up to their ranks. The
+restriction of $WV$ to $\Delta$ has the equation of $\Delta$ times $V$ in
+its kernel, and the separation argument of Lemma~\ref{lem:product} gives
+\begin{equation}\label{eq:wv}
+ \dim WV-b\ \ge\ \min(e,\,r+m-1).
+\end{equation}
+By the bounds on $m$ and the hypotheses, the right side is at least
+$s+1$, contradicting $\dim WV\le b+s$.
+\end{proof}
+
+\subsection{The residue criterion}
+We now show that a curve of moderate degree through $\Gamma$ has degree
+at most the increment at a first drop. The idea is as follows. The
+linear relations among the degree $j$ evaluations on $\Gamma$ form a
+space of dimension $v_j=d-h_j$. By Lemma~\ref{lem:support} they are all
+supported on one short divisor $Z$ away from $\Gamma$, and Serre duality
+turns each of them into a differential on the normalization with simple
+poles along $\Gamma$, whose residues are the given relation. Multiplying
+these differentials by linear forms lowers the degree of the relation by
+one. So the product of the coordinate series with this space of
+differentials is controlled by the relations in degree $j-1$, whose
+number is $v_j+s$, and Lemma~\ref{lem:secondseries} bounds the degree.
+
+\begin{proposition}[Residue criterion]\label{prop:residue}
+Let $\Gamma\subset\PP^r$ be a symmetric set of $d$ points over a field $k'$,
+let $j\ge3$, and write $s=s_j$ and $v_j=d-h_j$. Assume
+\begin{equation}\label{eq:dropdata}
+ r\le s\le2r-1,\qquad v_j\ge s-r+2,\qquad d\ge j(s+1)+1,\qquad
+ \text{and}\quad v_j\ge r+2\ \text{ if }\ s=2r-1 .
+\end{equation}
+Let $Y\subset\PP^r$ be a geometrically integral curve defined over $k'$
+and containing $\Gamma$, whose degree $e$ satisfies
+\begin{equation}\label{eq:Bcond}
+ 6B_r(e)\le(j-1)e,\qquad 2B_r(e)<d .
+\end{equation}
+Then $e\le s$; consequently $Y\subset X_j$. No normality of $Y$ is
+required.
+\end{proposition}
+
+\begin{proof}
+\emph{Set-up.} We may work over an algebraic closure of $k'$; this does
+not change $h_j$, $h_{j-1}$ or the degree of $Y$. Let $\widetilde Y$ be the
+smooth normalization of $Y$, of genus $p$, let $H$ be the pullback of the
+hyperplane bundle, and put $B=B_r(e)$ and $c=B-p$. By
+Lemma~\ref{lem:castelnuovo},
+\[
+ h_Y(i)\ge ie+1-B\quad(i\ge1),\qquad p\le p_a(Y)\le B,
+\]
+and all points of $\Gamma$ are smooth points of $Y$, since $d>B$. We also
+write $\Gamma$ for the corresponding reduced divisor on $\widetilde Y$.
+Since $Y$ contains $\Gamma$, it is nondegenerate; identify $W$ with the
+ambient linear forms.
+
+The hypotheses of Lemma~\ref{lem:support} hold with $D=Y$ and this $B$.
+Indeed $a=\lf{j/2}\ge(j-1)/2$, so $ae\ge3B$, which exceeds $2B$ unless
+$B=0$, in which case $ae>0=2B$. Moreover
+\[
+ je-6c=je-6B+6p\ge e+6p>2p-2 .
+\]
+So there is an effective divisor $Z$ on $\widetilde Y$ of degree at most
+$2c$ with $H^0(jH-Z)\subseteq V_j$, and $Z$ is disjoint from $\Gamma$
+since $2c<d$.
+
+\emph{Relations as residues.} Trivialize $H$ along $\Gamma$, so that a
+section $f$ of $iH$ has a value $f(P)$ at each $P\in\Gamma$. Let
+$y=(y_P)$ be a linear relation among the degree $j$ evaluations, that is,
+$\sum_Py_Pf(P)=0$ for all forms $f$ of degree $j$. The functional
+$\psi_y(f)=\sum_Py_Pf(P)$ on $H^0(jH)$ vanishes on $V_j$, hence on
+$H^0(jH-Z)$, so it factors as $\psi_y=\mu_y\circ\mathrm{res}_Z$ for some
+functional $\mu_y$ on the sections of $jH$ along $Z$; choose $\mu_y$
+linearly in $y$. The functional $(y,-\mu_y)$ on the sections of $jH$
+along $\Gamma+Z$ vanishes on the image of $H^0(jH)$. By Serre duality
+for
+\[
+ 0\to jH-\Gamma-Z\to jH\to jH|_{\Gamma+Z}\to0,
+\]
+it is given by a differential
+\[
+ \theta_y\in H^0\big(\widetilde Y,\,\omega_{\widetilde Y}+\Gamma+Z-jH\big)
+\]
+through the sum of residues. Since $\Gamma$ is reduced and disjoint from
+$Z$, the differential $\theta_y$ has simple poles along $\Gamma$ with
+residues $y_P$. Thus $y\mapsto\theta_y$ is injective, and its image $V$
+has dimension $v_j$.
+
+\emph{Multiplying by linear forms.} For $w\in W$ and $\theta_y\in V$, the
+product $w\theta_y$ is a section of $\omega_{\widetilde Y}+\Gamma+Z-(j-1)H$
+with residues $w(P)y_P$ along $\Gamma$. For every form $u$ of degree $j-1$,
+\[
+ \sum_Pw(P)y_Pu(P)=\psi_y(wu)=0 ,
+\]
+so the residues of $WV$ along $\Gamma$ are linear relations among the
+degree $j-1$ evaluations. These form a space of dimension
+$d-h_{j-1}=v_j+s$. The residue map on $WV$ is injective: its kernel lies
+in $H^0(\omega_{\widetilde Y}+Z-(j-1)H)$, which vanishes because
+\[
+ \deg\big(\omega_{\widetilde Y}+Z-(j-1)H\big)\le2p-2+2c-6B<0 .
+\]
+Therefore $\dim WV\le v_j+s$. Since $v_j\ge s-r+2\ge2$,
+Lemma~\ref{lem:secondseries} applies with $b=v_j$ and gives $e\le s$.
+Finally $d>js\ge je$, so $Y\subset X_j$ by B\'ezout.
+\end{proof}
+
+\section{Large dimension: proof of Theorem~\ref{thmB}}\label{sec:B}
+
+When $r$ is large compared with $\alpha$, the genus hypothesis bounds the
+quadratic excess $\gamma$ of $\Gamma$ by $2\alpha-1$, which is small
+compared with $r$. The heart of this section is a point theorem: a
+symmetric set with small quadratic excess lies on a curve of small degree
+(Theorem~\ref{thm:points}). Part (A) of that theorem treats sets with
+many points relative to the dimension and follows quickly from
+Proposition~\ref{prop:localize}. Part (C) has no such restriction, and is
+reduced to part (A) in four steps.
+\begin{enumerate}
+\item Project $\Gamma$ from $r-u$ of its own points, with $u=4B+1$, where
+ $B\le6\gamma$ is the bound of step 2. The remaining points are now many
+ compared with the dimension $u$ (\S\ref{ss:project}).
+\item Show that projection does not destroy the small excess: the excess
+ of the projected set is at most about $6\gamma$ (Lemma~\ref{lem:twostep}).
+ Part (A) then puts the projected set on a curve.
+\item Restore the removed coordinates one at a time, as rational sections
+ with a single pole on the normalization of that curve, and check that
+ the result does not depend on the choice of centres
+ (\S\ref{ss:restore}).
+\item Bound the degree of the restored curve by an estimate for incomplete
+ linear series on singular curves (Lemma~\ref{lem:terminal}).
+\end{enumerate}
+The essential issue is step 2. Projecting from points of $\Gamma$ can in
+principle increase the quadratic excess, and a large excess would make
+part (A) inapplicable. The incomplete-series estimate of step 4 is also
+the tool that compares the final curve with $\pi_\alpha$ in the proof of
+Theorem~\ref{thmB}.
+
+\subsection{A point theorem for small excess}
+In the point-set arguments of this section, $k$ denotes an arbitrary
+field of characteristic zero. Components and uniqueness are understood
+over an algebraic closure.
+
+\begin{theorem}[Small excess]\label{thm:points}
+Let $\Gamma\subset\PP^r$ be symmetric over $k$, with
+\[
+ r\ge2,\qquad h_\Gamma(2)=2r+1+\gamma,\qquad 0\le\gamma\le r-2,\qquad
+ d\ge2r+2\gamma+3 .
+\]
+A geometrically integral curve of degree at most $r+\gamma$ through
+$\Gamma$ exists under either of the following conditions:
+\begin{align*}
+\text{\rm(A)}\quad &r>4\gamma\quad\text{and}\quad d\ge4r+1+\lc{3\gamma/2};\\
+\text{\rm(C)}\quad &\gamma\ge1,\quad r\ge4B+3\quad\text{and}\quad
+ d-r\ge12B+10+\lc{3B/2},
+\end{align*}
+where $B=\lf{B_*}$ and $B_*=2\gamma+(2\gamma+1)^2/(d-2r-1-\gamma)$. For
+$\gamma\ge1$ we have $B<6\gamma$, so {\rm(C)} holds in particular when
+$r\ge24\gamma+3$ and $d-r\ge81\gamma+10$. The curve is defined over $k$ and is smooth at the
+points of $\Gamma$. It is the unique integral curve of degree less than
+$d/2$ containing $\Gamma$, and a generically reduced component of the
+quadratic base scheme $X_2$.
+\end{theorem}
+
+\subsection{Proof of part (A)}
+We apply Proposition~\ref{prop:localize} to a general pencil. Let $a,b\in W$
+be general; then $\dim(aW+bW)=2r+1$, as shown in \S\ref{ss:induction}. This is
+a rank-open condition defined over the infinite field $k$. Put $T=W/a$
+and $x=b/a$; then $k(x)=F$. Apply Lemma~\ref{lem:first}, with
+$\kappa=\dim T^2-\dim(T+xT)=\gamma$, and write
+\[
+ c=\codim_TS,\qquad l=\dim P=2r+1+\lambda,\qquad c+\lambda\le\gamma,\qquad
+ \delta_0\le l-\dim T=r+\lambda .
+\]
+The last inequality holds since $T\subset P\cap x^{-1}P$. Put
+$q=d-4r-1$. If $U_2\ne F$, the product bound \eqref{eq:cd} gives
+$\delta_1\ge r-c$. Otherwise $\delta_1=d-l-\delta_0\ge r+q-2\lambda$. Hence
+$l-\delta_1\le r+1+3\gamma/2$, so $2(l-\delta_1)<d$. Use
+Lemma~\ref{lem:second}, with $p=\codim_TS'$, $s=r+1-p$ and
+$\mu=\rank_{k[z]}\mathcal M$. It gives
+$p\le c+\delta_0-\delta_1\le\max(\lambda+2c,\,3\lambda+c-q)$. Consequently
+\[
+ 2p+\lambda\le\max(4\gamma,\,7\gamma-2q)\le4\gamma<r,\qquad
+ \mu\le r+\lambda<2(s-1),
+\]
+and $2(r+p+\lambda)<3r+\gamma<d$. Thus \eqref{eq:cheap} holds, and Proposition~\ref{prop:localize} gives a
+geometrically integral curve $D$ through $\Gamma$, of degree $e$ with
+$2e<d$, contained in every quadric through $\Gamma$. By
+Lemma~\ref{lem:castelnuovo},
+\[
+ 2r+1+\gamma=h_\Gamma(2)\ge h_D(2)\ge r+1+\min(e,2r-1),
+\]
+so $e\le r+\gamma$. (For $r=2$ this also gives $e\le2$, since then
+$\gamma=0$.) The remaining assertions of Theorem~\ref{thm:points} follow
+from Corollary~\ref{cor:unique} below.
+
+\subsection{Projection from points of the set}\label{ss:project}
+Project from $r-u$ points of $\Gamma$. In the quotient $\PP^u$ the other
+$d_u=d-r+u$ points form a symmetric set $\Gamma_u$ over the field obtained
+by fixing the centres. Write
+\[
+ h_{\Gamma_u}(2)=2u+1+\gamma_u ;
+\]
+here $\gamma_u\ge0$ by \eqref{eq:cd}. The first lemma shows that the
+excess cannot decrease under projection from dimension $u$ to dimension
+$u-1$ when $u\ge\gamma+2$; it is related to \cite[Corollary~3.9 and Lemma~3.11]{Pe}. The idea is to
+produce, for each retained point, quadrics through the projected set whose
+differentials at that point are independent.
+
+\begin{lemma}[Tangent dimension]\label{lem:tangent}
+Under the hypotheses of Theorem~\ref{thm:points} (without (A) or (C)),
+the quadratic base scheme of $\Gamma_u$ has tangent space of dimension at
+most one at its points, for $u\ge\gamma+2$. Consequently
+$\gamma_u\le\gamma_{u-1}$ for these $u$.
+\end{lemma}
+
+\begin{proof}
+Extend scalars to an algebraic closure. Take $r+1$ points of $\Gamma$ as
+coordinate vertices, including the centres.
+
+\emph{A multiplication operator.} At a retained vertex $p_i$
+fix two other retained vertices $p_j,p_l$. Let $Z$ consist of the $r-1$
+original vertices other than $p_j,p_l$, and put $Y=\Gamma\setminus Z$.
+Choose a general basis $a,b$ of the pencil of linear forms vanishing on
+$Z$, and write $x=b/a$ on $Y$; these values are distinct by linear general
+position. In the space $W$ of linear forms put
+\[
+ U=\{v:\ \exists\,Mv\in W\text{ with }(Mv)|_Y=xv|_Y\}.
+\]
+The lift $Mv$ is unique, since $|Y|>r+1$. The image of $aW+bW$ vanishes on
+$Z$, whence
+\[
+ \dim U\ge2(r+1)-\big(2r+1+\gamma-(r-1)\big)=r-\gamma .
+\]
+The kernel of restriction of $U$ to $Z$ is just $\langle a\rangle$.
+Otherwise $b^2/a$ on $Y$ would be a linear evaluation. Fix $b$ nonzero at
+every point of $Y$ and vary $a$ in the pencil. The coordinates of $b^2/a$
+have distinct simple poles in the parameter, so they span the full space
+on $Y$ as the parameter varies. This excludes an extra kernel for a
+general basis.
+
+\emph{The operator is diagonal on $Z$.} Consequently $U$ restricts
+surjectively to any $r-\gamma-1$ points of $Z$:
+the assertion is a nonempty rank-open condition for one such subset, hence
+holds for each by the permutations preserving $Z$. Use one such subset
+and choose a basis of $U$ adapted to its coordinate evaluations,
+completed by elements vanishing on the subset. For two basis elements
+$v,w$, the quadric $vMw-wMv$ vanishes on $Y$ and on all but at most two
+points of that subset. So it vanishes at least at $d-\gamma-2\ge h_\Gamma(2)$
+points, hence on all of $\Gamma$. At every point $q$ of $Z$ the two
+functionals $v\mapsto v(q)$ and $v\mapsto(Mv)(q)$ are therefore
+proportional, the former being nonzero.
+
+\emph{Quadrics with independent differentials.} Choose $v$ vanishing at
+the centres and equal to one at $p_i$; this is
+possible since $r-u+1\le r-\gamma-1$. Then $Mv$ vanishes at the centres
+too. The quadric $aMv-bv$ descends to the quotient and vanishes on the
+projected points. Its differential at $p_i$ is a nonzero linear
+combination of the $j$-th and $l$-th coordinates. Doing this for each pair
+$j,l$ rules out a two-dimensional tangent space, by a nonzero two-rowed
+minor. The remaining points follow by symmetry.
+
+\emph{Counting.} If the tangent dimension is $\nu$, the parts of the
+quadrics involving the
+vertex variable have rank $u-\nu$, by differentiation, since the pure
+square coefficient vanishes. Omitting that variable loses $u+1$ ambient
+monomials. Hence $h_{\Gamma_u}(2)-h_{\Gamma_{u-1}}(2)=1+\nu$, as asserted.
+\end{proof}
+
+\begin{corollary}\label{cor:unique}
+Let $u\ge\gamma+2$. A geometrically integral curve of degree less than
+$d_u/2$ through $\Gamma_u$
+lies in the quadratic base scheme of $\Gamma_u$, is the unique component
+of it through each point of $\Gamma_u$, and is smooth there. In
+particular the curves of Theorem~\ref{thm:points} are unique, smooth at
+$\Gamma$ and generically reduced components of $X_2$, and they descend to
+the ground field, even after a transcendental extension.
+\end{corollary}
+
+\begin{proof}
+The curve lies in the base scheme by B\'ezout. At a point of $\Gamma_u$
+the local ring of the base scheme then has dimension one and embedding
+dimension at most one by Lemma~\ref{lem:tangent}, so it is regular. Over
+an algebraic closure of an enlarged field the curve is fixed by every
+automorphism over the original field. Its Hilbert point is therefore
+rational over the fixed field, which is the ground field in
+characteristic zero.
+\end{proof}
+
+The second lemma bounds the excess after projection. The quadratic
+evaluations of $\Gamma$ have an annihilator $T_0$ of dimension
+$m=d-2r-1-\gamma$, and after projection the products of $T_0$ with the
+surviving linear forms $U$ still annihilate something large, so $UT_0$ is
+small. We transfer this to a bound for $U^2$ by choosing a subspace
+$\Lambda$ of $T_0$ on which multiplication by $U$ expands least, as in
+Petridis's proof of the Pl\"unnecke inequality \cite{Pet}; on such a
+subspace the expansion ratio of $U^2$ is at most the square of that of
+$U$.
+
+\begin{lemma}[Two-step bound]\label{lem:twostep}
+Put $m=d-2r-1-\gamma$ and $B_*=2\gamma+(2\gamma+1)^2/m$. Assume $\gamma\ge1$
+and $r>B_*$. Then for every $u\ge\gamma+1$,
+\[
+ \gamma_u\le\min\Big(\binom{\gamma+1}2,\ \lf{B_*}\Big)
+ \le6\gamma-4+\lf{9/(\gamma+2)}\le6\gamma .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:tangent} it suffices to take $u=\gamma+1$. Counting
+ambient quadrics gives the binomial term. The annihilator $T_0$ of the
+original quadratic evaluations, with respect to the trace pairing, has
+dimension $m\ge\gamma+2$. On the remaining orbit of $d'=d-r+u$ points
+after projection, let $T$ be the restriction of $T_0$ and $U$ the space of
+linear forms vanishing at the centres, restricted to these points. Then
+$\dim T=m$ and $\dim U=u+1$, by symmetry before projection and linear
+general position. The products $UT$ annihilate the restriction of the full
+$(r+1)$-dimensional $W$, so with $l=m+2\gamma+1$
+\[
+ \dim UT\le d'-r-1=l,\qquad l^2/m<d',
+\]
+the last inequality by the assumption on $r$. We work over the field
+fixing the centres, in the degree $d'$ field of a remaining point.
+
+Choose $0\ne\Lambda\subseteq T$ minimizing $\varrho=\dim U\Lambda/\dim\Lambda$.
+The following is the linear version of Petridis's lemma.
+For a basis $u_1,\ldots,u_{u+1}$ of $U$ put
+$\Lambda_i=\{x\in\Lambda:\ u_ix\in\sum_{h<i}u_h\Lambda\}$. The overlap of
+$u_iU\Lambda$ with the preceding summands contains $u_iU\Lambda_i$. Thus
+\[
+ \dim U^2\Lambda\le\sum_i\big(\dim U\Lambda-\dim U\Lambda_i\big)
+ \le\varrho\sum_i(\dim\Lambda-\dim\Lambda_i)=\varrho^2\dim\Lambda .
+\]
+This is at most $l^2/m<d'$. Applying \eqref{eq:cd} and $\varrho\le l/m$
+gives
+\[
+ \dim U^2\le1+(\varrho^2-1)\dim\Lambda\le1+l^2/m-m .
+\]
+Subtract $2u+1$ and take the integer part.
+\end{proof}
+
+\subsection{Restoring the coordinates}\label{ss:restore}
+We now carry out step 3. The projected sets at three consecutive levels
+$u=b,b+1,b+2$ lie on unique curves, which are related to each other by
+projection from a marked point; this identifies their normalizations.
+Each removed coordinate can then be read off on the common normalization
+as a section with a single prescribed simple pole.
+
+\emph{The curves after projection.} Assume (C), and put $b=4B+1$. For any choice of centres and
+$b\le u\le b+2$ the projected set satisfies
+\[
+ r\ge b+2,\qquad \gamma_u\le B,\qquad d_u\ge4u+1+\lc{3\gamma_u/2}.
+\]
+Indeed $\gamma_u\le B$ by Lemma~\ref{lem:twostep} (note $r\ge4B+3>B_*$),
+and $3(b+2)+1+\lc{3B/2}\le d-r$. Apply (A) in each of these three
+dimensions. The curves obtained are unique and smooth at the marked points
+by Corollary~\ref{cor:unique}. Projecting a curve of span dimension $u$
+from a marked point removes exactly one base point on its normalization.
+The projection is birational, since $u+B-1<2(u-1)$ and a nondegenerate
+curve in the target has degree at least $u-1$. Its image has degree one
+less and contains all remaining points, so it is the next curve, by
+uniqueness. These birational projections identify the smooth
+normalizations.
+
+\emph{Restoring one coordinate.} Fix $r+1$ points of $\Gamma$ as
+coordinate vertices and a set $I$ of $r-b$ of them as centres. Let $D_I$ be the unique curve in the quotient by
+these centres, $\widetilde D$ its normalization, and $L$ the pullback of
+the hyperplane bundle. To restore a single coordinate $i\in I$ we use the
+curve $D_{I\setminus\{i\}}$. Its line bundle on $\widetilde D$ is $L(P_i)$,
+where $P_i$ is the smooth preimage of the restored vertex. After removing
+the common base point of the old coordinates, the new coordinate is a
+rational section $y_i$ of $L$ with a single simple pole at $P_i$. It is
+uniquely normalized by its ratios to the old coordinates.
+
+\emph{Restoring all coordinates.} Each $P_i$ differs from the preimages
+of the points already present, by
+the isomorphism of normalizations under projection and smoothness at the
+old marked points. For $i\ne j$ use $D_{I\setminus\{i,j\}}$: its distinct
+marked preimages of the two vertices map to $P_i$ and $P_j$ under the same
+identification with $\widetilde D$. Thus all $P_i$ are distinct. The old
+coordinates and the $y_i$ give a base point free system in
+$L(\sum P_i)$, birational since the old coordinates already generate the
+function field. At $P_i$ only coordinate $i$ is nonzero, and all other
+marked values are correct by the one-coordinate lifts. Its image $D$
+contains $\Gamma$ and has degree
+\[
+ e=r+\beta,\qquad 0\le\beta\le B .
+\]
+
+\emph{Descent before any degree comparison.} For fixed $I$ this
+construction is intrinsic. Over a general point of $D_I$, each larger
+quotient $D_{I\setminus\{i\}}$ specifies a unique lift; together they
+determine a unique point of the original projective space, and the
+closure of these points is the curve just constructed. Moreover its
+projection to the quotient by $I\setminus\{i,j\}$ is $D_{I\setminus\{i,j\}}$,
+since that curve gives exactly the same two lifts on the same dense open
+set. For another set $I'$ differing from $I$ by one exchange, put
+$A=I\cap I'$. Both constructions project to the same $D_A$ at level $b+1$,
+and for every $h\in A$ to the same $D_{A\setminus\{h\}}$ at level $b+2$, by
+the two-coordinate observation. These data again determine a unique lift
+over a general point of $D_A$. (Choose coordinate vertices containing
+$I\cup I'$ for this comparison.) Since any two choices are connected by
+single exchanges, $D$ is independent of all choices, hence defined over
+the original field.
+
+It remains to show $2e<d$. Once this holds, \eqref{eq:inc} and B\'ezout
+give $e\le r+\gamma$ as in part (A), and Corollary~\ref{cor:unique} gives
+uniqueness. The inequality $2e<d$ follows from an estimate for
+incomplete series on singular curves, which we prove next.
+
+\subsection{An incomplete series on a singular curve}
+The following lemma bounds the deficit $d-h_\Gamma(j)$ of points lying on a
+curve $D$ in terms of the degree of $D$ and the defect of its coordinate
+series. In the range $je\ge2g$ the missing functionals are all supported
+on one short divisor (Lemma~\ref{lem:support}), and the shortest support
+of a single functional then controls the deficit.
+
+\begin{lemma}[Incomplete series]\label{lem:terminal}
+Let $D\subset\PP^r$ be a geometrically integral nondegenerate curve of
+degree $e$, defined over the field of a transitive orbit $\Gamma$ of $d$
+distinct smooth points of $D$. Let $\widetilde D$ be its smooth
+normalization, of genus $g_D$, let $L$ be the pullback of the hyperplane
+bundle, $V$ the coordinate series and $U_i=H^0(\widetilde D,iL)$. Fix
+$j\ge2$, $a=\lf{j/2}$ and $a'=j-a$. Let $B\ge g_D$ be an integer, $c=B-g_D$,
+and assume
+\[
+ h_D(i)\ge ie+1-B\quad(i=a,a',j),\qquad ae>2B,\qquad je-6c>2g_D-2,\qquad
+ d>2c .
+\]
+Then $d-h_\Gamma(j)\le w(B,\,je-d)$.
+\end{lemma}
+
+\begin{proof}
+We work over the algebraic closure. Put $t=je-d$. For $t<0$ the claim
+follows from B\'ezout. For $0\le t<2g_D$ subtract the kernel of
+restriction from $V^j$; by Clifford's theorem and Riemann--Roch,
+\[
+ d-h_\Gamma(j)\le B-1-t+h^0(jL-\Gamma)\le B-\lc{t/2}.
+\]
+Now let $t\ge2g_D$.
+
+\emph{A common divisor for the missing functionals.} By
+Lemma~\ref{lem:support}, applied with $V_i=V^i$, there is an effective
+divisor $Z$ on $\widetilde D$ of length $z\le2c$ with
+$U_j(-Z)\subseteq V^j$, and $Z$ is disjoint from $\Gamma$ since $d>2c$.
+Recall also from its proof that $\codim_{U_i}V^i\le c$ for $i=a,a',j$.
+
+\emph{The shortest support in the defect space.} For $t\ge2g_D$ the complete
+series surjects onto $\Gamma$, so
+\[
+ J=\big(V^j+U_j(-\Gamma)\big)^\perp,\qquad f=\dim J=d-h_\Gamma(j).
+\]
+Suppose $f>0$. Identify $J$ with a subspace of the dual of
+$R=H^0(\OO_Z)$, trivializing with a section $v\in V$ nonzero at every
+point of $Z$. Put $A=(V^a/v^a)|_Z$. Then
+\[
+ 1\in A,\qquad \dim A\ge z-c,\qquad J\perp A^2 .
+\]
+The dimension bound follows by interpolation, since $ae-2c>2g_D-2$; for the
+last assertion use $V^{2a}v^{j-2a}\subseteq V^j$. Choose $0\ne\phi\in J$ of
+shortest support $Z_0\le Z$, of length $m_0$. If $t-m_0>2g_D-2$, then
+$U_j(-\Gamma)$ interpolates on $Z_0$, a contradiction. Thus
+$m_0\ge t-2g_D+2$.
+
+The pairing $\phi(xy)$ on $H^0(\OO_{Z_0})$ is nondegenerate, because on each
+factor $\bar k[u]/(u^k)$ the coefficient of $u^{k-1}$ is nonzero, by
+minimality. The image of $A$ is totally isotropic, of dimension
+$a_0\le m_0/2$. Let $I=\ker(R\to H^0(\OO_{Z_0}))$. The map $J\to I^\vee$ has
+kernel of dimension one, since two independent members supported on $Z_0$
+would allow cancelling a highest local coefficient. Its image annihilates
+$A\cap I$. Hence
+\[
+ f\le1+(z-m_0)-(\dim A-a_0)\le1+c-\lc{m_0/2}\le B-\lc{t/2}.
+\]
+Together with the case $f=0$ this proves the lemma.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:points}]
+Part (A) was proved above. For part (C), let $D$ be the curve of
+\S\ref{ss:restore}. We have $2\beta\le r$ and $B_r(e)=\beta$, so the points
+of $\Gamma$ are smooth on $D$ and $h_D(i)\ge ie+1-\beta$ for all $i\ge1$ by
+Lemma~\ref{lem:castelnuovo}. Suppose $2e\ge d$. Apply
+Lemma~\ref{lem:terminal} with $j=2$ and $B=\beta$: indeed $e>2\beta$, and
+$2e-6(\beta-g_D)=2r-4\beta+6g_D>2g_D-2$. Putting $t=2e-d\le2\beta-2\gamma-3$
+gives
+\[
+ h_\Gamma(2)\ge d-\beta+\lc{t/2}=2r+\beta-\lf{t/2}\ge2r+\gamma+2,
+\]
+a contradiction. Hence $2e<d$, which completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thmB}}
+We first reduce to linearly normal curves.
+
+\begin{lemma}[Completion, single index]\label{lem:completeB}
+Fix $(r,\alpha,d)$ in either numerical range of Theorem~\ref{thmB}.
+Suppose its surface degree conclusion holds for all linearly normal
+curves satisfying the corresponding genus inequality with parameters
+$(r+t,\alpha-t,d)$ for every $0\le t<\alpha$. Then the same degree
+conclusion holds for $C$.
+\end{lemma}
+
+\begin{proof}
+Suppose $C$ has $t>0$ extra linear sections. If $t\ge\alpha$, adjoin just
+$\alpha$ of them. The enlarged series still embeds $C$, since projection
+recovers the original embedding. Castelnuovo's bound in $\PP^{n+\alpha}$
+gives $p_a(C)\le\pi_0(d,n+\alpha)\le\pi_\alpha(d,n)$ by
+Lemma~\ref{lem:weights}(b), a contradiction. If $0<t<\alpha$, use the
+complete embedding, with parameters $(r+t,\alpha-t)$; this preserves the
+genus hypothesis (Lemma~\ref{lem:weights}(b)), the numerical hypotheses of
+(i) and (ii), and the desired degree bound $r+\alpha-1$. Project the
+resulting surface back. Degree does not increase under linear projection,
+as one sees by intersecting with general complementary linear spaces
+through the centre. The image cannot be a curve, since it would then
+equal $C$, of strictly larger degree (intersect the source with a general
+hyperplane first).
+\end{proof}
+
+From now on $C$ is linearly normal and $\Gamma$ is its general hyperplane
+section, symmetric over the function field $K$ of the dual space. Write
+$\gamma=f_2-2r$ and recall $w_j=w(\alpha,j(r+\alpha)-d)$ for $\alpha<r$.
+
+\begin{lemma}[Bounding the excess]\label{lem:gammabound}
+Assume $p_a(C)>\pi_\alpha$ with $\alpha<r$. Then $\gamma\le2\alpha-1$, and
+$\gamma\le\alpha-1$ if $d\le3r+\alpha+1$. If moreover $d\le4r+3\alpha$, then
+$2\gamma<3\alpha$; and if $\gamma\ge\alpha$, then $d\ge3r+2\gamma-\alpha+2$.
+\end{lemma}
+
+\begin{proof}
+In each case we show that otherwise $N-f_j\le w_j$ for all $j$, so that
+$p_a(C)\le\pi_\alpha$ by \eqref{eq:genineq}. If $\gamma\ge2\alpha$, then
+\eqref{eq:genineq} gives $f_j\ge\min(N,jr+\lf{j/2}\,2\alpha)$, hence
+$N-f_j\le w_j$ in every degree. If $d\le3r+\alpha+1$, then even
+$\gamma\ge\alpha$ implies $f_3=N$ and $N-f_2\le w_2$.
+
+Suppose $d\le4r+3\alpha$ and $2\gamma\ge3\alpha$. Then $f_4=N$, and the
+second and third contributions together are at most $w_2+w_3$: if $f_3=N$
+this is immediate, and otherwise $f_2+f_3\ge5r+2\gamma\ge5r+3\alpha$, and
+the comparison follows from the two linear terms of $w_2$ and $w_3$.
+
+Finally suppose $\gamma\ge\alpha$ and $d<3r+2\gamma-\alpha+2$. Then $f_4=N$
+and $N-f_3\le\gamma-\alpha$, which compensates for the entire improvement
+$\gamma-\alpha$ of the second term over $w_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+By Lemma~\ref{lem:completeB} we may assume $C$ linearly normal. In both
+ranges $\alpha<r$.
+
+\emph{Range (i): $r\ge81\alpha$.} By Lemma~\ref{lem:gammabound},
+\[
+ \begin{array}{ll}
+ d\le3r+\alpha+1:&\gamma\le\alpha-1,\quad d-r\ge r+2\alpha+1,\\
+ d>3r+\alpha+1:&\gamma\le2\alpha-1,\quad d-r\ge2r+\alpha+2 .
+ \end{array}
+\]
+Both rows give $d\ge2r+2\gamma+3$ and, if $\gamma>0$, the condition
+$r\ge24\gamma+3$, $d-r\ge81\gamma+10$ of Theorem~\ref{thm:points}(C).
+For $\gamma=0$ we use Castelnuovo's lemma that $d\ge2r+3$ points in uniform
+position with $h_\Gamma(2)=2r+1$ lie on a rational normal curve
+(see \cite[\S2.1]{Pe}). In all cases we obtain a curve $D$ through
+$\Gamma$ of degree $e=r+\beta\le r+\gamma$, defined over $K$ and smooth at
+$\Gamma$.
+
+\emph{Range (ii): $r\ge22\alpha$, $d\ge2r+11\alpha$.} Again
+$\gamma\le2\alpha-1$. If $d\ge4r+3\alpha+1$, part (A) of
+Theorem~\ref{thm:points} applies, since $r>8\alpha>4\gamma$ and
+$\lc{3\gamma/2}\le3\alpha$. Otherwise $2\gamma<3\alpha$ by
+Lemma~\ref{lem:gammabound}. For $\gamma>0$ we use (C) with
+$B=\lf{B_*}$. If $\gamma<\alpha$, then $m=d-2r-1-\gamma\ge10\alpha$ and
+$B_*\le2.4\alpha-2$; thus $r\ge4B+3$ and
+$d-r\ge33\alpha\ge12B+10+\lc{3B/2}$. If $\gamma\ge\alpha$, then
+$d\ge3r+2\gamma-\alpha+2$ by Lemma~\ref{lem:gammabound}, so
+$m\ge r+\gamma-\alpha+1$. In particular $B_*\le3.4\alpha-1$, by maximizing
+$2\gamma+(2\gamma+1)^2/(21\alpha+\gamma+1)$ at $\gamma=(3\alpha-1)/2$. For the
+point count the same monotonicity gives
+\[
+ 12B+10+\lc{3B/2}-2\gamma
+ \le25\gamma+\frac{13.5(2\gamma+1)^2}{21\alpha+\gamma+1}+10.5
+ \le42.9\alpha-2\le2r-\alpha+2 .
+\]
+So (C) holds in both cases, and also $d\ge2r+2\gamma+3$. The case
+$\gamma=0$ is treated as in (i). (The inequalities of (ii) persist under
+$(r,\alpha)\mapsto(r+t,\alpha-t)$, as used in Lemma~\ref{lem:completeB}.)
+
+\emph{The degree of $D$.} Suppose $\beta\ge\alpha$. Then $B_r(e)=\beta$ and
+$2\beta\le r$. For $je<d$, B\'ezout and \eqref{eq:inc} give
+$N-f_j\le w(\beta,je-d)$. For $je\ge d$, Lemma~\ref{lem:terminal} with
+$B=\beta$ gives the same bound, as in the end of the proof of
+Theorem~\ref{thm:points}. Thus $N-f_j\le w(\beta,je-d)$ for all $j$, and
+Lemma~\ref{lem:weights} gives $p_a(C)\le\pi_\beta\le\pi_\alpha$, a
+contradiction. Hence $e\le r+\alpha-1$.
+
+\emph{Lifting.} Since $C$ is linearly normal, $H^1(\mathcal I_C(1))=0$, so
+every quadric in the hyperplane through $\Gamma$ lifts to a quadric through
+$C$. By Corollary~\ref{cor:unique}, $D$ is a generically reduced component
+of the quadratic base locus of $\Gamma$, and therefore the general
+hyperplane section of an integral surface component of the base locus of
+the quadrics through $C$. Indeed a general hyperplane lowers the dimension
+of each positive-dimensional component by one, and Bertini's theorem gives
+irreducibility of the section of an integral component of dimension at
+least two. The surface contains $C$, since otherwise its finite
+intersection with $C$ would be missed by the general hyperplane. Its
+degree is $e\le r+\alpha-1$.
+
+\emph{Ruledness.} We apply the following argument to the resulting
+integral surface in the original ambient space, also in the case
+obtained by projection in Lemma~\ref{lem:completeB}. On a smooth
+projective resolution let $H$ be the hyperplane pullback. The pullback of
+a general ambient hyperplane section is smooth and birational to that
+section. Its genus is at most $e-r$ by \eqref{eq:inc}, since
+$e\le r+\alpha-1\le2r-1$. Adjunction
+gives $K\cdot H\le2(e-r)-2-e<0$. Since $H$ is nef, all plurigenera vanish,
+and the classification of surfaces shows that the surface is birationally
+ruled.
+\end{proof}
+
+
+\section{Residual series: proof of Theorem~\ref{thmC}}\label{sec:residual}
+
+In this section the genus is the geometric genus $g$, and we work on the
+normalization $\widetilde C$ of $C$. Throughout,
+\begin{equation}\label{eq:test}
+ 1\le\alpha\le r,\qquad d=2n+2\alpha-2+u,\quad u\ge1,\qquad
+ g>\Pi_\alpha(d,n),
+\end{equation}
+and we want an integral surface of degree at most $n+\alpha-2$ containing
+$C$. In low degree the hyperplane section of $C$ carries little
+information, but the residual series $|K_{\widetilde C}-H|$ is small and
+can be studied by Castelnuovo theory in its own right. If the residual map
+is birational, Castelnuovo's bound for its image contradicts the genus
+hypothesis in the ranges of Theorem~\ref{thmC}(ii). If it is composite,
+the fibres of the residual map span lines, which sweep out a ruled surface
+of the required degree (Lemma~\ref{lem:composite}). In
+\S\ref{ss:twice} the same idea applied to $|K_{\widetilde C}-2H|$ handles an
+intermediate range of degrees, and in \S\ref{ss:Cproof} we combine it
+with Section~\ref{sec:B} to prove Theorem~\ref{thmC}(i).
+
+\subsection{Numerical preliminaries and completion}
+For $\alpha<r$, the first two terms of Lemma~\ref{lem:weights}(a) give
+$\pi_\alpha\ge2d-3r-\alpha-2$. For $\alpha<r$ and $u=1$, the last index
+gives the stronger value $\pi_r=r+3\alpha+1$, by direct substitution. If $\alpha=r$, then
+$m\ge2$ and the first two terms at the last index give $\pi_r\ge2d-4r-1$.
+Put
+\[
+ p=g-d+n-1,\qquad \theta=d-2n=2\alpha+u-2 .
+\]
+Then in all cases
+\begin{equation}\label{eq:bounds}
+ p\ge\alpha+u-1,\qquad p\ge\alpha+1,\qquad \theta\le2p-2,\qquad
+ \theta-p\le\alpha-1 .
+\end{equation}
+For $\alpha=r$ the first two inequalities follow from $p\ge r+u$.
+
+\begin{lemma}[Completion, simultaneous test]\label{lem:completeC}
+It suffices to prove the surface conclusion when the coordinates of $C$
+form the complete linear series $|H|$ of the pullback $H$ of the
+hyperplane bundle to $\widetilde C$. The numerical ranges of
+Theorem~\ref{thmC} are preserved by this reduction.
+\end{lemma}
+
+\begin{proof}
+Suppose $|H|$ has $b>0$ more sections than the coordinates of $C$.
+Re-embedding by a larger series replaces $(n,\alpha)$ by
+$(n+b,\alpha-b)$ and keeps $d$, hence also $u$.
+
+If $b\ge\alpha$, adjoin only $\alpha$ sections. Castelnuovo's bound in
+$\PP^{n+\alpha}$ gives $g\le\pi_0(d,n+\alpha)\le\pi_\alpha(d,n)$, a
+contradiction; the second inequality is Lemma~\ref{lem:weights}(b) for
+$\alpha<r$, and for $\alpha=r$ it is the case $b=\alpha$ of the proof of
+\eqref{eq:shift} below.
+
+Let $0<b<\alpha$ and write $r'=r+b$, $\alpha'=\alpha-b$. We first show
+\begin{equation}\label{eq:shift}
+ \pi_{\alpha'}(d,n+b)\le\pi_\alpha(d,n).
+\end{equation}
+For $\alpha<r$ this is Lemma~\ref{lem:weights}(b). For $\alpha=r$ both
+sides are sums over the same arguments $t=2rj-d$, since
+$r'+\alpha'=2r$. On the left the weights are $w(r-b,t)$; on the right
+they are $w(r+1,t)$ minus at most one unit for each $j$
+(Lemma~\ref{lem:weights}(c)). Whenever $w(r-b,t)>0$, raising the first
+argument of $w$ from $r-b$ to $r+1$ adds at least $b+1\ge2$, which absorbs
+the subtracted unit. When $w(r-b,t)=0$ the corrected top weight is still
+nonnegative. This proves \eqref{eq:shift}.
+
+Now take an index $\alpha'\le\beta\le r'$ of the enlarged test. If
+$\beta<r'$, then $\pi_\beta(d,n+b)\le\pi_{\alpha'}(d,n+b)$ by
+monotonicity, and \eqref{eq:shift} finishes. For $\beta=r'$ we use
+Proposition~\ref{prop:compare} in the enlarged space. It gives
+$\pi_{r'}\le\pi_{\alpha'}$ except in two cases. The first is $u=1$, with
+one extra unit. In that case the first term $d-1-r'$ of
+$\pi_{\alpha'}(d,n+b)$ is smaller by $b\ge1$ than the first term $d-1-r$
+on the right of \eqref{eq:shift}, so \eqref{eq:shift} holds with a
+margin of one. The second case needs $\alpha'=r'-1$, that is
+$\alpha=r+2b-1>r$, which cannot happen. Thus the enlarged curve passes
+the whole simultaneous test. The ranges of Theorem~\ref{thmC} are
+preserved, since $n$ grows, $\alpha$ shrinks and $u$ is unchanged.
+
+A surface of degree at most $n+\alpha-2$ through the enlarged curve
+projects back without increase of degree. Its image cannot be a curve,
+since that curve would be $C$, and $d>n+\alpha-2$.
+\end{proof}
+
+\subsection{The residual series}\label{ss:residual}
+For the rest of this subsection assume that the coordinates form the
+complete series $|H|$. On
+$\widetilde C$ write
+\[
+ K_{\widetilde C}-H=M+\Phi,
+\]
+where $\Phi$ is the fixed part, of degree $\phi$, and $M$ is the moving
+part. By Riemann--Roch, $h^0(M)=p+1$ and
+\begin{equation}\label{eq:degM}
+ d'=\deg M=2p+\theta-\phi=2g-2-d-\phi\le4p-2 .
+\end{equation}
+In particular $p\ge2$.
+
+\begin{lemma}[Composite residual series]\label{lem:composite}
+If $M$ is composite, then $C$ lies on a ruled surface of degree at most
+$n+\alpha-2$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma:\widetilde C\to Y$ be the map to the normalization of the
+residual image, and $M=\sigma^*\mathcal N$. Write $\kappa=\deg\sigma$,
+$e=\deg\mathcal N$ and $b_0=g(Y)$. Then $e\ge p$ and $\kappa e\le4p-2$, so
+$\kappa\in\{2,3\}$ and $e\le2p-1$. Pullback and the original coordinates
+give $h^0(\mathcal N)=p+1$. Castelnuovo's bound in $\PP^p$ yields
+$b_0\le e-p$, so $e\ge2b_0+1$, and in fact $e=p+b_0$ by Riemann--Roch. The
+fixed divisor $\Phi$ contains no full fibre, even with multiplicities,
+since $h^0(\mathcal N+y)=p+2$ for every $y\in Y$.
+
+The trace map of the finite flat map $\sigma$ gives a surjection
+\[
+ \sigma_*H\longrightarrow K_Y-\mathcal N .
+\]
+Here we use $H=K_{\widetilde C}-\sigma^*\mathcal N-\Phi$ and duality for the
+finite map: explicitly, this is dual to the inclusion
+$\OO_Y\to\sigma_*\OO_{\widetilde C}(\Phi)$, tensored with $K_Y-\mathcal N$.
+The inclusion is a subbundle precisely because $\Phi$ contains no full
+fibre. The quotient line bundle $K_Y-\mathcal N$ has negative degree, so
+all sections of $H$ lie in the kernel bundle $\mathcal T$, of rank
+$\kappa-1$. If $\kappa=2$, the map given by $H$ would be constant on a general
+fibre, contradicting birationality. For $\kappa=3$ the sections span both
+dimensions of $\mathcal T$ generically, by the same argument. Their image
+bundle $\mathcal T_0$ is globally generated, and
+\[
+ \deg\mathcal T_0\le\deg\mathcal T=d-g+1-3(1-b_0)-(2b_0-2-e)
+ =n-1-p+b_0+e=n-1+2b_0 .
+\]
+Since $3b_0=\theta-\phi-p\le\alpha-1$, this is at most $n+\alpha-2$. The
+tautological system on $\PP(\mathcal T_0)$ maps each general fibre to the
+line containing the corresponding three points of $C$. These lines sweep
+out a surface, since $C$ is nondegenerate, and its degree is at most the
+self-intersection of the tautological class.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmC}(ii)]
+By Lemmas~\ref{lem:completeC} and~\ref{lem:composite} we may assume that
+$M$ is birational. Castelnuovo's bound for its image in $\PP^p$, together
+with $d'\le2p+\theta$, gives
+\[
+ n+p+\theta+1=g\le\sum_{j\ge1}\big(2p+\theta-1-j(p-1)\big)_+
+ =p+2\theta+1+\sum_{i\ge1}\big(\theta+1-i(p-1)\big)_+ .
+\]
+The last sum is at most $\alpha$ if $u=1$, at most $\alpha+2$ if $u=2$,
+and at most $\alpha+1$ if $u\ge3$; indeed $p-1\ge\alpha$ in the first two
+cases and $p-1\ge\alpha+u-2$ in the third, by \eqref{eq:bounds}. In each
+range of Theorem~\ref{thmC}(ii) this gives
+$n\le\theta+\sum_{i\ge1}(\theta+1-i(p-1))_+<n$, a contradiction.
+\end{proof}
+
+\subsection{The residual of twice the hyperplane class}\label{ss:twice}
+For larger degrees we use the series $|K_{\widetilde C}-2H|$. In this
+subsection we use the hypotheses of Theorem~\ref{thm:twice} in place of
+\eqref{eq:test}. Completeness on the normalization is not required. Here
+$h_2$ denotes the quadratic Hilbert function of the general hyperplane
+section of $C$ in $\PP^r$. The idea is the
+same as before: the genus window forces the residual series to be small;
+a birational residual map is excluded by Castelnuovo's bound; and a
+composite one produces a ruled surface through $C$, of small degree, via
+a rank two bundle.
+
+\begin{theorem}\label{thm:twice}
+Suppose $r\ge4$, $1\le\alpha<r$ and
+\[
+ 2r+2\alpha+1\le d<\tfrac65(3r+\alpha),\qquad h_2\ge2r+1+\alpha,\qquad
+ g>\pi_\alpha(d,r+1).
+\]
+Then $C$ lies on an integral ruled surface of degree at most $r+\alpha-1$.
+For $\alpha=r-1$ this includes the last-index test when
+$4r<d<\frac65(4r-1)$, since the two genus bounds agree there.
+\end{theorem}
+
+\begin{proof}
+\emph{The genus window.} Write $T=d-3r-\alpha$ and $\delta=g-d$. The first
+three terms of $\pi_\alpha$ give $\delta\ge T-1+\max(0,\lf{T/2})$; for the
+third term the half-slope expression in the maximum is $\lf{T/2}$. By
+symmetric position and products, the cubic Hilbert function of the
+hyperplane section is at least $\min(d,3r+1+\alpha)$, and the quartic one is
+$d$ by the upper bound on $d$. The genus bound \eqref{eq:genineq} then gives
+$\delta\le T-2+\max(0,T-1)$. Hence
+\begin{equation}\label{eq:Twindow}
+ 3\le T<(3r+\alpha)/5,\qquad
+ \delta_0:=T-1+\lf{T/2}\le\delta\le2T-3 .
+\end{equation}
+
+Let $W=H^0(\widetilde C,H)$, $U=H^0(\widetilde C,K_{\widetilde C}-2H)$ and
+$p'=\dim U-1$. Since $h^0(2H)\ge\dim W+h_2$ by hyperplane restriction,
+Riemann--Roch gives
+\[
+ p'\ge\delta-T+1\ge\lf{T/2},\qquad 3p'>\delta-1,\qquad
+ \dim WU\le h^0(K_{\widetilde C}-H)=\dim W+\delta-1 .
+\]
+For the strict inequality use $2\delta_0-3T+4\ge1$. The moving part of $U$
+has degree at most $2\delta-2$.
+
+\emph{Excluding a birational residual map.} A map with $p'=1$ cannot be
+birational, since $g>0$. Otherwise a birational map would give
+\[
+ g\le\sum_{j\ge1}\big(2\delta-3-j(p'-1)\big)_+ .
+\]
+After subtracting $\delta$ and replacing $p'-1$ by $\max(1,\delta-T)$, the
+resulting expression does not increase with $\delta$ for $\delta\ge\delta_0$
+when $T\ge4$: the first term after subtraction is constant, and all later
+terms do not increase. If $T=3$, then $\delta=3$ and the bound for $p'\ge2$
+is only three. Write $T=2k$ or $2k+1$ with $k\ge2$. At $\delta_0$ the sum
+before subtraction is $15k-9$ for $T=2k$ and at most $15k+6$ for
+$T=2k+1$: the first six terms sum to $15k-9$ and $15k+3$ respectively, and
+in the odd case there can be at most three further units in total. Thus
+$d=g-\delta\le6T$ in either case, whereas \eqref{eq:Twindow} gives $d>6T$.
+
+\emph{Forcing lines from a product rank.} Let $\sigma:\widetilde C\to Y$
+be the induced map to the normalization $Y$ of the residual image, and
+put $m=\deg\sigma\ge2$. View $W$ and $U$ as spaces of
+functions by trivializing with nonzero sections. Then $U\subset k(Y)$ and,
+with $q=\dim_{k(Y)}\Span_{k(Y)}W$, Lemma~\ref{lem:filtration} gives
+\[
+ \dim WU\ge\dim W+qp' .
+\]
+Since $3p'>\delta-1$, we get $q\le2$. Birationality of $H$ rules out $q=1$,
+so the general fibre of $\sigma$ spans a line.
+
+Let $b_Y$ be the genus of $Y$. The image bundle of $W$ in $\sigma_*H$ is a
+globally generated rank two bundle on $Y$. On its ruled surface the curve
+$\widetilde C$ maps birationally onto an integral curve $C_0$ of numerical
+class $mA+zF$, where $A$ is the tautological class and $F$ a fibre; indeed
+the evaluation to $H$ is surjective, and the composite to projective space
+is the complete birational map. Write $s=A^2$, so $z=d-ms$. By adjunction,
+since $g\le p_a(C_0)$,
+\begin{equation}\label{eq:ruled}
+ s\le\frac{2d}m-\frac{2(g-1)}{m(m-1)}+\frac{2(b_Y-1)}{m-1}.
+\end{equation}
+The original subseries also has rank two over $k(Y)$, by birationality.
+Its image bundle is a subbundle in the sense of an injection of locally
+free sheaves of equal rank with torsion cokernel, so it has degree at
+most $s$. It gives a surface through $C$ of degree at most $s$.
+
+\emph{Bounds on the genus of the ruling.} We show $s<2r$ and $2s<d$. If
+$p'=1$, then $Y$ is rational. Otherwise apply Castelnuovo's bound on $Y$,
+in degree at most $(2\delta-2)/m$. For $m=2$,
+\[
+ b_Y\le\sum_{j\ge1}\big(\delta-2-j\max(1,\delta-T)\big)_+\le3\lf{T/2}.
+\]
+For $T\ge4$ the last sum is largest at $\delta_0$, by termwise
+monotonicity, where it equals $3k-3$ or $3k$ for $T=2k$ or $2k+1$; for
+$T=3$ it is zero. Therefore $s\le2b_Y-\delta-1\le3T/2$, which suffices by
+\eqref{eq:Twindow}. For $m\ge3$ the degree is less than $2p'$, so
+$b_Y\le(2\delta-2)/m-p'\le T-1-\delta(1-2/m)-2/m$; this also holds for
+$p'=1$ by nondegeneracy. For $m=3$, \eqref{eq:ruled} gives
+$s\le d/3+T-2\delta/3-7/3<d/3$. For $m\ge4$ we have $b_Y\le T/4$ and
+$s\le d/3+T/6$, since $2(m-2)/(m(m-1))\le1/3$. These bounds imply both
+claims.
+
+\emph{Comparison with the required degree.} Finally, let a surface of
+degree $e<2r$ with $2e<d$ contain $C$, and take its general integral
+hyperplane section. It has degree $e=r+\beta$ and arithmetic genus at most
+$\beta$, so the points of the general hyperplane section of $C$ are smooth
+on it. The argument in the proof of Theorem~\ref{thmB} (the degree of $D$)
+gives $g\le\pi_\beta$: the terms with $je<d$ follow by degree, and when
+$je\ge d$ we have $j\ge3$, $e>2\beta$ and $je-6(\beta-g_0)>2g_0-2$ for the
+genus $g_0\le\beta$ of the normalization, so Lemma~\ref{lem:terminal}
+applies. Since the $\pi_\beta$ decrease below the last index, this forces
+$\beta<\alpha$, as desired.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thmC}(i)}\label{ss:Cproof}
+Let $r\ge17\alpha$. Pass to the complete series as in
+Lemma~\ref{lem:completeC}; the condition $r\ge17\alpha$ is preserved. The
+image of the complete series is linearly normal, since sections on the
+image inject into sections on the normalization. Theorem~\ref{thmC}(ii)
+covers $d\le3r-\alpha+1$. Write $\gamma=h_2-2r-1$. As in
+Lemma~\ref{lem:gammabound} (applied with $g\le p_a$), $\gamma\le2\alpha-1$, so
+$d\ge4r+3\alpha+1$ is covered by Theorem~\ref{thm:points}(A). In the
+intermediate range $3r-\alpha+1<d\le4r+3\alpha$, the comparison of the second
+and third terms gives $2\gamma<3\alpha$. It suffices to treat $\gamma>0$, the
+case $\gamma=0$ being classical.
+
+If $d<\frac65(3r+\alpha)$, Theorem~\ref{thm:twice} handles $\gamma\ge\alpha$.
+Otherwise $\gamma\le\alpha-1$ in this interval. Hence
+$m=d-2r-1-\gamma\ge r-2\alpha+2\ge15\alpha$ and
+\[
+ B_*=2\gamma+(2\gamma+1)^2/m\le(2+4/15)\alpha-2 .
+\]
+Thus $r\ge4B+3$ and $d-r\ge2r-\alpha+2\ge12B+10+\lc{3B/2}$, where
+$B=\lf{B_*}$. If instead $\frac65(3r+\alpha)\le d\le4r+3\alpha$, then
+$2\gamma+1\le3\alpha$ and
+\[
+ m\ge\tfrac85r-\tfrac3{10}\alpha-\tfrac12\ge\tfrac{132}{5}\alpha,
+ \qquad B\le B_*\le\tfrac{147}{44}\alpha-1 .
+\]
+Thus $4B+3\le\tfrac{147}{11}\alpha-1<r$. Since $B$ is integral,
+\[
+ 12B+10+\lc{3B/2}\le\tfrac{27}{2}B+\tfrac{21}{2}
+ \le\tfrac{3969}{88}\alpha-3
+ <\tfrac{227}{5}\alpha\le d-r .
+\]
+Both rows
+also give $d\ge2r+2\gamma+3$. Part (C) of Theorem~\ref{thm:points}
+therefore supplies a curve through the general hyperplane section, and the
+degree comparison and the quadratic lifting in the proof of
+Theorem~\ref{thmB} apply verbatim. \qed
+
+\section{Formal verification}\label{sec:lean}
+
+The point-set part of the paper has been checked in the Lean~4 proof
+assistant, using Mathlib together with part of the TauCeti library for
+Riemann--Roch on function fields. The code is available at
+\url{https://github.com/Yukari14/eisenbud-harris-genus}; the file
+\texttt{Castelnuovo/All.lean} prints the axioms used by each main
+result, which are only the standard axioms of Lean and Mathlib. The formalization works with the
+following algebraic translation. A symmetric set $\Gamma$ of $d$ points
+over $k$ is a field extension $F/k$ of degree $d$ whose Galois closure has
+the full symmetric group $S_d$ as Galois group, $F$ being the residue field
+of one point; the linear forms give a subspace $1\in W\subseteq F$, and
+$h_\Gamma(j)=\dim_kW^j$. That $\Gamma$ lies on a geometrically integral
+curve of degree at most $e$ means that there are a function field $K/k$
+with exact constant field $k$, a place of $K$ with residue field $F$, and
+a $k$-linear lift of $W$ into a Riemann--Roch space $L(G)$ with
+$\deg G\le e$, compatible with evaluation and generating $K$.
+
+In this language the following results are formalized without gaps:
+the existence statements of the quadratic inverse theorem
+(Theorem~\ref{thm:inverse}) and of the point
+theorem for small excess in both cases (Theorem~\ref{thm:points}); the
+common support lemma, the residue criterion and the two-branch lemma;
+and the point-set form of Theorem~\ref{thmA}, namely that a symmetric set
+of $d\ge36r+2$ points, $r\ge4$, whose deficits $\sum_i(d-h_\Gamma(i))$
+exceed $\Pi_\alpha(d,r+1)$, lies on a curve of degree at most
+$r+\alpha-1$. Likewise the point-set form of Theorem~\ref{thmB} is
+formalized: in either numerical range of that theorem, a symmetric set
+whose deficits exceed the single number $\pi_\alpha(d,r+1)$ lies on a
+curve of degree at most $r+\alpha-1$. Here the case $\gamma=0$ is not
+taken from Castelnuovo's lemma but obtained from the argument of part~(C),
+which goes through with $B=0$ if one projects to dimension $u=2,3,4$. All
+numerical lemmas used along the way are included; in particular the
+estimates in the proof of Theorem~\ref{thmB}(ii), stated there with
+decimal constants, hold as exact integer inequalities. The
+formal proofs take two classical statements as hypotheses: the uniform
+position theorem for general hyperplane sections (Lemma~\ref{lem:uniform}),
+and the general position of $r$ points of a general hyperplane section
+under a second linear series, as used in Lemma~\ref{lem:secondseries};
+the second is a consequence of the full monodromy of the hyperplane
+section.
+
+Not formalized are the passage from $C$ to its hyperplane section (the
+genus bound \eqref{eq:genineq}), the lifting theorem, the residual series
+arguments of Section~\ref{sec:residual}, and the examples of
+Section~\ref{sec:thresholds}. These parts rely on standard facts about
+families of curves and surfaces that are not yet available in Mathlib.
+
+\section{Concluding remarks}\label{sec:open}
+
+The three methods of this paper are complementary. The quadratic inverse
+theorem and the residue criterion work uniformly in the index $\alpha$ but
+need linearly many points, which is why Theorem~\ref{thmA} requires
+$d\ge36r+2$. Projection from points of $\Gamma$ and the residual series
+work in every degree but need $r$ to be a large multiple of $\alpha$.
+Theorem~\ref{thmB}(i) and Theorem~\ref{thmC}(i) cover the full stated
+degree range in sufficiently large dimension relative to $\alpha$. These
+results leave part of the range $d<36r+2$ with $r$ comparable to
+$\alpha$ untreated.
+
+In Theorem~\ref{thmA} the bound $d\ge36r+2$ comes from the number of
+points required by the quadratic inverse theorem, applied to the
+Veronese image. If that requirement were lowered, the next obstacle would
+be the residue criterion for small first drops $j$, where the condition
+$6B_r(e)\le(j-1)e$ fails. This condition can be relaxed to
+$4B_r(e)\le(j-1)e$ by lifting all relations at once as a single functional
+with indeterminate coefficients and differentiating in these
+coefficients, which replaces the common support of
+Lemma~\ref{lem:support} by twice the support of one generic functional.
+
+\section*{Declaration on the use of AI}
+The proofs in this paper were developed with the assistance of AI
+systems (OpenAI GPT-6.3 Astra via Codex, and Anthropic Claude Opus 5.5),
+which were also used in checking and preparing the manuscript. The Lean
+formalization described in Section~\ref{sec:lean} was written with
+Claude. The
+author directed the work and takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{CC} L.~Chiantini and C.~Ciliberto, A few remarks on the lifting
+problem, \emph{Ast\'erisque} \textbf{218} (1993), 95--109.
+
+\bibitem{EH} J.~Harris, with the collaboration of D.~Eisenbud,
+\emph{Curves in projective space}, S\'eminaire de Math\'ematiques
+Sup\'erieures~85, Presses de l'Universit\'e de Montr\'eal, 1982.
+Chapter~3, \emph{Curves of almost maximal genus}.
+
+\bibitem{En} A.~Entin, Monodromy of hyperplane sections of curves and
+decomposition statistics over finite fields, arXiv:1805.05454.
+
+\bibitem{HKL} J.~I.~Han, S.~Kwak and W.~Lee, Hierarchical structure of graded Betti numbers in the quadratic strand, arXiv:2512.14454.
+
+\bibitem{Ha} R.~Hartshorne, \emph{Algebraic geometry}, Graduate Texts in
+Mathematics~52, Springer, 1977.
+
+\bibitem{Kn} A.~L.~Knutsen, Smooth curves on projective K3 surfaces,
+\emph{Math.\ Scand.} \textbf{90} (2002), 215--231.
+
+\bibitem{Pe} I.~Petrakiev, A step in Castelnuovo theory via Gr\"obner
+bases, arXiv:math/0604517.
+
+\bibitem{Pet} G.~Petridis, New proofs of Pl\"unnecke-type estimates for
+product sets in groups, \emph{Combinatorica} \textbf{32} (2012), 721--733.
+
+\bibitem{Ra} J.~Rathmann, An infinitesimal approach to a conjecture of
+Eisenbud and Harris, arXiv:1604.06069.
+
+\end{thebibliography}
+
+\end{document}
+

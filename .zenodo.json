@@ -1,0 +1,24 @@
+{
+  "title": "The Eisenbud–Harris genus conjecture in large degree and large dimension",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Castelnuovo showed that curves of maximal genus in projective space lie on surfaces of minimal degree. In 1982 Eisenbud and Harris conjectured how this continues below the maximum: if a nondegenerate integral curve C in P<sup>n</sup> of degree d ≥ 2n+2α−1 has genus larger than explicit numbers π<sub>β</sub>(d,n) for all α ≤ β ≤ n−1, then C lies on a surface of degree at most n+α−2. We prove this conjecture in characteristic zero in two regimes: for every α once d ≥ 36n−34 with n ≥ 5, and in every degree once the dimension is a large multiple of α. The main new ingredient is a quadratic inverse theorem: a symmetric set of points whose quadratic Hilbert function is close to its minimum lies on a curve of small degree, provided there are linearly many points. We also show that a later single-index form of the conjecture fails for α = n−2 in degrees 4n−5 and 4n−4. The point-set part of the proofs is formalized in Lean 4; the code is included.</p>",
+  "creators": [
+    {
+      "name": "Ding, Xiang",
+      "affiliation": "National University of Singapore",
+      "orcid": "0009-0008-1625-0318"
+    }
+  ],
+  "keywords": [
+    "Eisenbud–Harris conjecture",
+    "Castelnuovo theory",
+    "genus of space curves",
+    "Hilbert function",
+    "uniform position",
+    "Lean 4",
+    "formalization"
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng"
+}

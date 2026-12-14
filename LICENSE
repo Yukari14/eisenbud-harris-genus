@@ -1,0 +1,10 @@
+The paper and its LaTeX source (directory paper/) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/
+
+The Lean code in lean/Castelnuovo is Copyright (c) 2026 Xiang Ding and is
+licensed under the Apache License, Version 2.0; see lean/LICENSE-Apache-2.0.
+
+The directory lean/TauCeti is an unmodified subset of the TauCeti project,
+Copyright (c) 2026 The Tau Ceti contributors, licensed under the Apache
+License, Version 2.0; see lean/TauCeti/LICENSE.

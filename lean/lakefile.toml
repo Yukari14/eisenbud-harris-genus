@@ -1,0 +1,28 @@
+name = "EHGenus"
+version = "1.0.0"
+defaultTargets = ["Castelnuovo"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "6c9a0a07bbbce9b0205b16c83a17b8458f4bcdf9" # last Mathlib commit on Lean v4.36.0
+
+# Unmodified subset of TauCeti (https://github.com/TauCetiProject/TauCeti, commit d91980bd,
+# Apache 2.0, see TauCeti/LICENSE): the import closure of the modules used below.
+[[lean_lib]]
+name = "TauCeti"
+globs = ["TauCeti.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+
+# The formalization accompanying the paper.
+[[lean_lib]]
+name = "Castelnuovo"
+globs = ["Castelnuovo.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
