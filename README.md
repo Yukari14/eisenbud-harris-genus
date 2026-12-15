@@ -11,6 +11,7 @@ The paper proves the conjecture in characteristic zero in two regimes:
 It also shows that a later single-index form of the conjecture fails for α = n − 2.
 
 - Paper: [paper/eh_large_ranges.pdf](paper/eh_large_ranges.pdf) (LaTeX source: [paper/eh_large_ranges.tex](paper/eh_large_ranges.tex))
+- Archived version: [doi:10.5281/zenodo.25231212](https://doi.org/10.5281/zenodo.25231212) (Zenodo).
 - Use of AI: see the declaration at the end of the paper.
 
 ## Lean formalization
