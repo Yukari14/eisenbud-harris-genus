@@ -130,8 +130,12 @@ numerical hypotheses differ (Proposition~\ref{prop:compare}) and show that
 the single-index statement fails for $\alpha=n-2$ in both of the
 exceptional degrees $d=4n-5$ and $d=4n-4$, for every $n\ge5$
 (Theorem~\ref{thm:K3}). The smallest example is the complete
-intersection of four general quadrics in $\PP^5$. None of these examples
-contradicts Conjecture~\ref{conj:EH}: they attain equality at the last
+intersection of four general quadrics in $\PP^5$. For points in
+symmetric position the analogous restriction is already in \cite{Pe}:
+Conjecture~2.10 there excludes the case $m=n-2$, and
+\cite[Remark~2.12]{Pe} gives a counterexample in that case. Our examples
+show that the statement for curves needs the same restriction. None of
+these examples contradicts Conjecture~\ref{conj:EH}: they attain equality at the last
 index. In this paper we work with Conjecture~\ref{conj:EH} as stated by
 Eisenbud and Harris.
 
@@ -328,8 +332,9 @@ the product bound, the first drop of the Hilbert function, curves
 through the points of $\Gamma$, and the lifting theorem.
 Section~\ref{sec:inverse} proves the quadratic inverse theorem.
 Sections~\ref{sec:A}, \ref{sec:B} and \ref{sec:residual} prove
-Theorems~\ref{thmA}, \ref{thmB} and \ref{thmC}. Section~\ref{sec:open}
-contains brief concluding remarks.
+Theorems~\ref{thmA}, \ref{thmB} and \ref{thmC}. Section~\ref{sec:lean}
+describes which parts of the paper have been formally verified in Lean, and
+Section~\ref{sec:open} contains brief concluding remarks.
 
 \section{Two formulations and their thresholds}\label{sec:thresholds}
 
@@ -516,11 +521,17 @@ $\epsilon=2r-2,2r-1$ at the index $r$.
 The footnote to the Main Conjecture in \cite[p.~132]{EH} singles out the
 range $d\ge4n-3$ in connection with monotonicity. The largest degree in
 Theorem~\ref{thm:K3} is $4n-4$, and by Proposition~\ref{prop:compare}
-the two formulations agree for all $d\ge4n-3$. The examples also
-illustrate why Petrakiev's point-set conjecture carries a separate
-restriction on the quadratic excess: for the four quadrics in $\PP^5$
-a general hyperplane section has $h_\Gamma(2)=15-4=11$, above the maximum
-value $10$ allowed in \cite[Conjecture~2.10]{Pe}.
+the two formulations agree for all $d\ge4n-3$.
+
+For points the same phenomenon was observed by Petrakiev. His
+point-set conjecture \cite[Conjecture~2.10]{Pe} assumes
+$h_\Gamma(2)=2n+m-2$ with $m\le n-3$, and \cite[Remark~2.12]{Pe} shows
+that this restriction is necessary: for $m=n-2$ a complete intersection
+of a del Pezzo surface with two general quadrics is a counterexample.
+The general hyperplane section of Example~\ref{ex:fourquadrics} is of
+this kind, with $n=5$ and $h_\Gamma(2)=15-4=11$, above the maximum value
+$10$ allowed in Conjecture~2.10. Theorem~\ref{thm:K3} is the
+corresponding statement for curves.
 \end{remark}
 
 \section{Preliminaries}\label{sec:prelim}
@@ -632,7 +643,7 @@ let $\Delta$ be a general hyperplane section of $Y$. Then
  h_Y(j)-h_Y(j-1)\ \ge\ h_\Delta(j)\ \ge\ \min(e,\,1+j(r-1)).
 \end{equation}
 Consequently $h_Y(j)\ge je+1-B_r(e)$ for all $j\ge1$ and
-$p_a(Y)\le B_r(e)$. If $Y$ is defined over a field $k'$, every Galois
+$p_a(Y)\le B_r(e)$. If $Y$ is geometrically integral over a field $k'$, every Galois
 orbit of more than $B_r(e)$ points of $Y$ consists of smooth points.
 \end{lemma}
 
