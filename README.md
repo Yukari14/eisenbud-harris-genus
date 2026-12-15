@@ -44,6 +44,8 @@ lake exe cache get
 lake build Castelnuovo.All
 ```
 
+The first command downloads the Mathlib build cache; the second compiles only this formalization. On a four-core machine the second step takes about an hour and uses up to 12 GB of memory. If a single file fails with a file-read error, run `lake build Castelnuovo.All` again; it resumes where it stopped.
+
 `Castelnuovo/All.lean` prints the axioms of each main result. All of them use only `propext`, `Classical.choice` and `Quot.sound`.
 
 The directory `lean/TauCeti` is an unmodified subset of [TauCeti](https://github.com/TauCetiProject/TauCeti) (commit `d91980bd`, Apache 2.0). It contains the import closure of the modules used here.
