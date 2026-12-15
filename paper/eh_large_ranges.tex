@@ -636,6 +636,11 @@ nonzero at the designated position. For function fields take bases of
 $U$ and $V$ with distinct orders of vanishing at a smooth point.
 \end{proof}
 
+For subspaces of $F$, \eqref{eq:cd} is a special case of the theorem of
+Hou, Leung and Xiang \cite{HLX}, the analogue of Kneser's theorem for
+field extensions, because there are no fields strictly between $k'$ and
+$F$.
+
 \begin{lemma}[Hilbert function of a curve]\label{lem:castelnuovo}
 Let $Y\subset\PP^r$ be an integral nondegenerate curve of degree $e$, and
 let $\Delta$ be a general hyperplane section of $Y$. Then
@@ -1128,6 +1133,22 @@ The bound $\gamma\le r-2$ is the natural limit of the incidence theorem
 conjecture \cite[Conjecture~2.10]{Pe} concerns the same situation, with
 $\gamma\le r-3$ and only $d\ge2r+2\gamma+3$ points; Theorem~\ref{thm:inverse}
 requires more points.
+
+\begin{remark}[Products of subspaces]\label{rem:freiman}
+Let $F$ be the residue field of $\Gamma$, and let $W\subset F$ be spanned
+by the ratios of the linear forms to a fixed one, so that $\dim W=r+1$
+and $\dim W^2=h_\Gamma(2)$. The hypothesis $\gamma\le r-2$ reads
+$\dim W^2\le3\dim W-4$, and the conclusion says that $W$ is the
+reduction, at a place with residue field $F$, of a subspace of a
+Riemann--Roch space on a curve of genus at most $\gamma$
+(Lemma~\ref{lem:castelnuovo}). For spaces of functions this is Freiman's
+$3k-4$ theorem for function fields, conjectured by Bachoc, Couvreur and
+Z\'emor \cite{BCZ} and proved by Couvreur and Z\'emor \cite{CZ};
+Theorem~\ref{thm:inverse} is a statement of the same kind for finite
+extensions with symmetric Galois group. For MDS codes, where
+$h_\Gamma(2)$ is the dimension of the Schur square, the case $\gamma=1$
+has recently been treated in \cite{CTZ,LY}.
+\end{remark}
 
 \emph{Strategy.} By the incidence theorem it is enough to find some
 nondegenerate integral curve in the base locus of the quadrics through
@@ -2976,8 +2997,18 @@ author directed the work and takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 
+\bibitem{BCZ} C.~Bachoc, A.~Couvreur and G.~Z\'emor, Towards a function
+field version of Freiman's theorem, \emph{Algebr.\ Comb.} \textbf{1}
+(2018), 501--521.
+
 \bibitem{CC} L.~Chiantini and C.~Ciliberto, A few remarks on the lifting
 problem, \emph{Ast\'erisque} \textbf{218} (1993), 95--109.
+
+\bibitem{CTZ} A.~Couvreur, N.~Tan{\i}sal{\i} and G.~Z\'emor, Inverse
+theorems for MDS codes with small Schur squares, arXiv:2612.22790.
+
+\bibitem{CZ} A.~Couvreur and G.~Z\'emor, Freiman's $3k-4$ theorem for
+function fields, arXiv:2408.00183.
 
 \bibitem{EH} J.~Harris, with the collaboration of D.~Eisenbud,
 \emph{Curves in projective space}, S\'eminaire de Math\'ematiques
@@ -2992,8 +3023,15 @@ decomposition statistics over finite fields, arXiv:1805.05454.
 \bibitem{Ha} R.~Hartshorne, \emph{Algebraic geometry}, Graduate Texts in
 Mathematics~52, Springer, 1977.
 
+\bibitem{HLX} X.~Hou, K.~H.~Leung and Q.~Xiang, A generalization of an
+addition theorem of Kneser, \emph{J.\ Number Theory} \textbf{97} (2002),
+1--9.
+
 \bibitem{Kn} A.~L.~Knutsen, Smooth curves on projective K3 surfaces,
 \emph{Math.\ Scand.} \textbf{90} (2002), 215--231.
+
+\bibitem{LY} Y.~Li and P.~Yuan, Quadratic hulls of MDS arcs and the
+Ball--Pepe projection conjecture, arXiv:2612.14978.
 
 \bibitem{Pe} I.~Petrakiev, A step in Castelnuovo theory via Gr\"obner
 bases, arXiv:math/0604517.
